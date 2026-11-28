@@ -464,6 +464,38 @@ p{margin:0}
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
   .hero__media img{transform:none}
 }
+
+/* ===== أول شاشة على خلفية فاتحة (طلب العميل) ===== */
+.loader{background:var(--paper)}
+.loader__bar{background:rgba(14,16,19,.12)}
+.loader__bar i{background:var(--ink)}
+.loader svg path{stroke:var(--blue)}
+.build__veil,.b-video,.b-final{transition:none}
+.hero-light .build__intro{color:var(--ink)}
+.hero-light .build__intro .eyebrow,.hero-light .hero__meta,.hero-light .scroll-cue{color:#5E6166}
+.hero-light .hero__meta b{color:var(--ink)}
+.hero-light .hero__lead{color:#3A3D42}
+.hero-light .hero__bottom{border-top-color:var(--line-light)}
+.hero-light .scroll-cue i{background:var(--line-light)}
+.hero-light .scroll-cue i::after{background:var(--ink)}
+[dir=rtl] .hero-light .hero h1 .accent{color:var(--blue)}
+.hero-light .hero h1 .accent{-webkit-text-stroke-color:var(--ink)}
+[dir=rtl] .hero-light .hero h1 .accent{-webkit-text-stroke:0}
+.hero-light .build__intro .btn--ghost{border-color:rgba(14,16,19,.35);color:var(--ink)}
+.hero-light .build__intro .btn--ghost::before{background:var(--ink)}
+.hero-light .build__intro .btn--ghost:hover{color:#fff}
+.hero-light .build__intro .btn--blue::before{background:var(--ink)}
+.hero-light .build__intro .btn--blue:hover{color:#fff}
+.hero-light .nav{color:var(--ink)}
+.hero-light .nav.scrolled{background:rgba(243,240,234,.82);border-bottom-color:var(--line-light)}
+.hero-light .nav .brand img{filter:brightness(0)}
+.hero-light .nav .brand small{color:#5E6166}
+.hero-light .nav .lang{border-color:var(--line-light)}
+.hero-light .nav .lang:hover{border-color:var(--ink)}
+.hero-light:not(.menu-open) .burger span{background:var(--ink)}
+.hero-light.menu-open .nav{color:var(--paper)}
+.hero-light.menu-open .nav .brand img{filter:none}
+.nav,.nav .brand img,.burger span{transition:background .4s,color .4s,filter .4s,transform .5s var(--ease),top .4s var(--ease)}
 </style>
 </head>
 <body class="no-js">
@@ -1148,7 +1180,12 @@ if(HERO_VIDEO){
   document.querySelector('.build__media').appendChild(heroVideo);
   heroFinal=document.createElement('img'); heroFinal.className='b-final'; heroFinal.alt=''; heroFinal.src='img/front.webp'; document.querySelector('.build__media').appendChild(heroFinal);
   heroVideo.addEventListener('loadeddata',()=>{document.querySelector('.build').classList.add('has-video'); heroVideo.play().then(()=>heroVideo.pause()).catch(()=>{});},{once:true});
-  heroVideo.addEventListener('error',()=>{heroVideo.remove(); heroVideo=null; if(heroFinal){heroFinal.remove(); heroFinal=null;}},{once:true});
+  // لو الاسم اترفع بامتداد مكرر (villa-build-v2.mp4.mp4) نجربه قبل ما نرجع للرسم
+  let triedAlt=false;
+  heroVideo.addEventListener('error',()=>{
+    if(!triedAlt){triedAlt=true; heroVideo.src=HERO_VIDEO+'.mp4'; return;}
+    heroVideo.remove(); heroVideo=null; if(heroFinal){heroFinal.remove(); heroFinal=null;}
+  });
 }
 let lenis=null;
 if(typeof window.Lenis!=='undefined' && !lowEnd){
@@ -1198,7 +1235,10 @@ function setupScroll(rebuild){
     const sc=document.querySelector('.b-svg .sc');
     if(sc && !sc.getAttribute('d')){let d='';for(let x=190;x<=1170;x+=70)d+='M'+x+' 130V915';for(let y=150;y<=915;y+=95)d+='M190 '+y+'H1170';sc.setAttribute('d',d);}
     const words=gsap.utils.toArray('.bw'), notes=gsap.utils.toArray('.build__panel li'), bars=gsap.utils.toArray('.build__bar i');
-    gsap.set(pin,{'--stage':'#0B1322'});
+    // لو فيديو البناء موجود: أول شاشة هي أول لقطة منه (أرض فاضية بالنهار). لو مش موجود: خلفية فاتحة.
+    const LIGHT='#F1EEE7', lightIntro=!heroVideo;
+    gsap.set(pin,{'--stage':lightIntro?LIGHT:'#0B1322'});
+    if(lightIntro){ gsap.set('.build__veil',{opacity:0}); body.classList.add('hero-light'); }
     gsap.set('.build__grid',{opacity:1});
     gsap.set('.b-svg',{opacity:1});
     gsap.set('.b-svg .axes, .b-svg .dim, .b-svg .sc',{opacity:0});
@@ -1214,6 +1254,7 @@ function setupScroll(rebuild){
     const tl=gsap.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:'.build',start:'top top',end:()=>'+='+(window.innerWidth<901?340:420)+'%',pin:'.build__pin',scrub:.8,anticipatePin:1,invalidateOnRefresh:true,
       onUpdate:self=>{
         outro.classList.toggle('live',self.progress>.92);
+        if(lightIntro) body.classList.toggle('hero-light',self.progress<.075);
         if(heroVideo && heroVideo.duration){const v=gsap.utils.clamp(0,1,(self.progress-.08)/.84); heroVideo.currentTime=v*(heroVideo.duration-.05); if(heroFinal) heroFinal.style.opacity=gsap.utils.clamp(0,1,(v-.9)/.1);}
       }}});
     const stage=(i,a,b)=>{ // word + note + progress bar for stage i between a..b
@@ -1224,6 +1265,9 @@ function setupScroll(rebuild){
         .to(notes[i],{opacity:0,y:-12,duration:.3},b-.3);
     };
     tl.to('.build__intro',{opacity:0,y:-60,duration:.9},.4)
+    if(lightIntro) tl.fromTo(pin,{'--stage':LIGHT},{'--stage':'#0B1322',duration:.8,immediateRender:false},.5)
+      .to('.build__veil',{opacity:1,duration:.8},.5);
+    tl
       .to('.build__hud',{opacity:1,duration:.4},.9)
     /* 01 foundations */
       .to('.b-svg .axes',{opacity:1,duration:.5},1.2)
