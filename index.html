@@ -1178,8 +1178,13 @@ const HERO_VIDEO='video/villa-build-v2.mp4';
 let heroVideo=null, heroFinal=null;
 if(HERO_VIDEO){
   heroVideo=document.createElement('video');
-  heroVideo.className='b-video'; heroVideo.muted=true; heroVideo.playsInline=true; heroVideo.preload='auto'; heroVideo.setAttribute('aria-hidden','true'); heroVideo.src=HERO_VIDEO;
+  heroVideo.className='b-video'; heroVideo.muted=true; heroVideo.playsInline=true; heroVideo.preload='auto'; heroVideo.setAttribute('aria-hidden','true');
+  heroVideo.setAttribute('muted',''); heroVideo.setAttribute('playsinline',''); heroVideo.setAttribute('webkit-playsinline','');
+  heroVideo.poster='img/hero-start.webp'; // أول لقطة من الفيديو: بتظهر فوراً حتى قبل ما الفيديو يحمّل (مهم للآيفون)
+  heroVideo.src=HERO_VIDEO;
   document.querySelector('.build__media').appendChild(heroVideo);
+  document.querySelector('.build').classList.add('has-video');
+  try{ heroVideo.load(); const p=heroVideo.play(); if(p&&p.then) p.then(()=>heroVideo.pause()).catch(()=>{}); }catch(e){}
   heroFinal=document.createElement('img'); heroFinal.className='b-final'; heroFinal.alt=''; heroFinal.src='img/front.webp'; document.querySelector('.build__media').appendChild(heroFinal);
   heroVideo.addEventListener('loadeddata',()=>{document.querySelector('.build').classList.add('has-video'); heroVideo.play().then(()=>heroVideo.pause()).catch(()=>{});},{once:true});
   // لو الاسم اترفع بامتداد مكرر (villa-build-v2.mp4.mp4) نجربه قبل ما نرجع للرسم
@@ -1187,6 +1192,7 @@ if(HERO_VIDEO){
   heroVideo.addEventListener('error',()=>{
     if(!triedAlt){triedAlt=true; heroVideo.src=HERO_VIDEO+'.mp4'; return;}
     heroVideo.remove(); heroVideo=null; if(heroFinal){heroFinal.remove(); heroFinal=null;}
+    document.querySelector('.build').classList.remove('has-video');
   });
 }
 let lenis=null;
