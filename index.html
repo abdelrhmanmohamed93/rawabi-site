@@ -1,0 +1,1332 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>روابي الإنشاءات للمقاولات العامة</title>
+<meta name="description" content="مؤسسة روابي الإنشاءات للمقاولات العامة — إنشاء وتشطيب المباني السكنية والتجارية والحكومية في جدة ومكة المكرمة وكافة مناطق المملكة.">
+<meta name="theme-color" content="#0E1013">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/front.webp">
+<style>
+/* ============ DESIGN TOKENS ============ */
+:root{
+  --ink:#0E1013; --ink-2:#15181D; --ink-3:#1E2228;
+  --concrete:#8A8D92; --concrete-2:#B9B7B1;
+  --stone:#D9CFBF; --paper:#F3F0EA; --white:#FFFFFF;
+  --blue:#004AAD; --blue-d:#003780; --blue-l:#6EA6FF;
+  --line-dark:rgba(255,255,255,.12); --line-light:rgba(14,16,19,.12);
+  --f-display:"Alexandria",system-ui,sans-serif;
+  --f-body:"IBM Plex Sans Arabic","Alexandria",system-ui,sans-serif;
+  --step--1:clamp(.82rem,.78rem + .2vw,.92rem);
+  --step-0:clamp(1rem,.95rem + .25vw,1.125rem);
+  --step-1:clamp(1.2rem,1.05rem + .6vw,1.5rem);
+  --step-2:clamp(1.6rem,1.2rem + 1.5vw,2.4rem);
+  --step-3:clamp(2.2rem,1.4rem + 3.2vw,4.2rem);
+  --step-4:clamp(2.8rem,1.4rem + 6vw,7.5rem);
+  --gutter:clamp(1.25rem,4vw,4rem);
+  --max:1440px;
+  --ease:cubic-bezier(.22,1,.36,1);
+  --r:2px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ink);color:var(--paper);font-family:var(--f-body);font-size:var(--step-0);line-height:1.75;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+h1,h2,h3,h4{font-family:var(--f-display);font-weight:700;line-height:1.15;margin:0;letter-spacing:-.01em}
+p{margin:0}
+:focus-visible{outline:2px solid var(--blue-l);outline-offset:3px}
+.skip{position:absolute;inset-inline-start:1rem;top:-4rem;z-index:200;background:var(--blue);color:#fff;padding:.6rem 1rem;transition:top .2s}
+.skip:focus{top:1rem}
+.wrap{max-width:var(--max);margin-inline:auto;padding-inline:var(--gutter)}
+.eyebrow{font-family:var(--f-display);font-size:var(--step--1);font-weight:500;letter-spacing:.08em;text-transform:uppercase;display:inline-flex;align-items:center;gap:.75rem;color:var(--concrete-2)}
+.eyebrow::before{content:"";width:2.25rem;height:1px;background:currentColor;opacity:.6}
+.mono{font-family:var(--f-display);font-feature-settings:"tnum";letter-spacing:.04em}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ============ LOADER ============ */
+.loader{position:fixed;inset:0;z-index:150;background:var(--ink);display:grid;place-items:center;transition:clip-path 1s var(--ease)}
+.loader.done{clip-path:inset(0 0 100% 0);pointer-events:none}
+.loader__in{display:flex;flex-direction:column;align-items:center;gap:1.25rem}
+.loader svg{width:64px;height:auto}
+.loader svg path{fill:none;stroke:var(--blue-l);stroke-width:2;stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.1s var(--ease) forwards}
+.loader__bar{width:140px;height:1px;background:var(--line-dark);overflow:hidden}
+.loader__bar i{display:block;height:100%;width:100%;background:var(--paper);transform:scaleX(0);transform-origin:right;animation:bar 1.1s var(--ease) forwards}
+[dir=ltr] .loader__bar i{transform-origin:left}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes bar{to{transform:scaleX(1)}}
+
+/* ============ NAV ============ */
+.nav{position:fixed;inset-inline:0;top:0;z-index:100;transition:background .4s,backdrop-filter .4s,transform .5s var(--ease)}
+.nav.scrolled{background:rgba(14,16,19,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line-dark)}
+.nav.hide{transform:translateY(-100%)}
+.nav__in{display:flex;align-items:center;justify-content:space-between;gap:2rem;height:84px}
+.brand{display:flex;align-items:center;gap:.8rem}
+.brand img{width:34px;height:auto}
+.brand b{font-family:var(--f-display);font-weight:700;font-size:1.05rem;line-height:1.1;display:block}
+.brand small{display:block;font-size:.72rem;color:var(--concrete-2);font-weight:400;letter-spacing:.02em}
+.nav__links{display:flex;gap:2rem;list-style:none;margin:0;padding:0}
+.nav__links a{font-size:.95rem;position:relative;padding-block:.3rem}
+.ul::after{content:"";position:absolute;inset-inline:0;bottom:0;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .5s var(--ease)}
+[dir=rtl] .ul::after{transform-origin:right}
+.ul:hover::after,.ul:focus-visible::after{transform:scaleX(1)}
+.nav__actions{display:flex;align-items:center;gap:1rem}
+.lang{font-family:var(--f-display);font-size:.85rem;border:1px solid var(--line-dark);padding:.45rem .8rem;border-radius:var(--r);transition:border-color .3s}
+.lang:hover{border-color:var(--paper)}
+.btn{position:relative;display:inline-flex;align-items:center;gap:.7rem;font-family:var(--f-display);font-weight:500;font-size:.95rem;padding:1rem 1.6rem;border-radius:var(--r);overflow:hidden;isolation:isolate;transition:color .45s var(--ease);will-change:transform}
+.btn::before{content:"";position:absolute;inset:0;z-index:-1;transform:scaleY(0);transform-origin:bottom;transition:transform .55s var(--ease)}
+.btn:hover::before{transform:scaleY(1)}
+.btn--blue{background:var(--blue);color:#fff}
+.btn--blue::before{background:var(--paper)}
+.btn--blue:hover{color:var(--ink)}
+.btn--ghost{border:1px solid rgba(255,255,255,.35);color:#fff}
+.btn--ghost::before{background:#fff}
+.btn--ghost:hover{color:var(--ink)}
+.btn--dark{background:var(--ink);color:#fff}
+.btn--dark::before{background:var(--blue)}
+.btn svg{width:1.1em;height:1.1em;flex:none;transition:transform .45s var(--ease)}
+[dir=rtl] .btn .arr{transform:scaleX(-1)}
+.btn:hover .arr{transform:translateX(4px)}
+[dir=rtl] .btn:hover .arr{transform:scaleX(-1) translateX(4px)}
+.burger{display:none;width:44px;height:44px;position:relative}
+.burger span{position:absolute;inset-inline:10px;height:1.5px;background:#fff;transition:transform .4s var(--ease),top .4s var(--ease)}
+.burger span:nth-child(1){top:17px}.burger span:nth-child(2){top:26px}
+.menu-open .burger span:nth-child(1){top:21px;transform:rotate(45deg)}
+.menu-open .burger span:nth-child(2){top:21px;transform:rotate(-45deg)}
+.mobile-menu{position:fixed;inset:0;z-index:90;background:var(--ink);padding:120px var(--gutter) 2rem;display:flex;flex-direction:column;justify-content:space-between;clip-path:inset(0 0 100% 0);transition:clip-path .7s var(--ease);visibility:hidden}
+.menu-open .mobile-menu{clip-path:inset(0);visibility:visible}
+.mobile-menu ol{list-style:none;padding:0;margin:0;counter-reset:m}
+.mobile-menu li{border-bottom:1px solid var(--line-dark);counter-increment:m}
+.mobile-menu li a{display:flex;justify-content:space-between;align-items:baseline;font-family:var(--f-display);font-size:var(--step-2);padding:.9rem 0}
+.mobile-menu li a::after{content:"0" counter(m);font-size:.8rem;color:var(--concrete)}
+
+/* ============ HERO ============ */
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;background:#07080A}
+.hero__media{position:absolute;inset:-6% 0 0;z-index:0}
+.hero__media img{width:100%;height:100%;object-fit:cover;object-position:50% 45%;transform:scale(1.12);filter:saturate(.95) contrast(1.05)}
+.hero__veil{position:absolute;inset:0;z-index:1;background:
+  linear-gradient(180deg,rgba(7,8,10,.55) 0%,rgba(7,8,10,.1) 30%,rgba(7,8,10,.35) 60%,rgba(7,8,10,.94) 100%),
+  radial-gradient(120% 80% at 50% 110%,rgba(0,74,173,.28),transparent 60%)}
+.hero__grid{position:absolute;inset:0;z-index:1;pointer-events:none;background-image:linear-gradient(var(--line-dark) 1px,transparent 1px);background-size:100% 25%;opacity:.35;mask-image:linear-gradient(180deg,transparent,#000 40%,transparent)}
+.hero__content{position:relative;z-index:2;width:100%;padding-bottom:clamp(2.5rem,7vh,5.5rem);padding-top:140px}
+.hero__top{display:flex;justify-content:space-between;align-items:center;margin-bottom:clamp(1.5rem,3vh,2.5rem)}
+.hero h1{font-size:var(--step-4);font-weight:800;line-height:1.02;letter-spacing:-.02em;max-width:13ch}
+[dir=ltr] .hero h1{letter-spacing:-.035em;max-width:11ch}
+.hero h1 .line{display:block;overflow:hidden;padding-bottom:.08em}
+.hero h1 .w{display:inline-block;will-change:transform}
+.hero h1 .accent{color:transparent;-webkit-text-stroke:1.5px var(--paper)}
+[dir=rtl] .hero h1 .accent{color:var(--blue-l);-webkit-text-stroke:0}
+.hero__bottom{display:grid;grid-template-columns:minmax(0,1.1fr) auto;gap:2rem;align-items:end;margin-top:clamp(1.75rem,4vh,3rem);padding-top:1.75rem;border-top:1px solid var(--line-dark)}
+.hero__lead{max-width:46ch;color:rgba(243,240,234,.82);font-size:var(--step-0)}
+.hero__ctas{display:flex;gap:.8rem;flex-wrap:wrap}
+.scroll-cue{display:flex;align-items:center;gap:.8rem;font-size:.78rem;color:var(--concrete-2);font-family:var(--f-display);letter-spacing:.08em}
+.scroll-cue i{position:relative;width:1px;height:46px;background:var(--line-dark);overflow:hidden}
+.scroll-cue i::after{content:"";position:absolute;inset-inline:0;top:0;height:40%;background:var(--paper);animation:cue 2.2s var(--ease) infinite}
+@keyframes cue{0%{transform:translateY(-100%)}100%{transform:translateY(260%)}}
+.hero__meta{display:flex;gap:2.5rem;font-size:.8rem;color:var(--concrete-2)}
+.hero__meta b{display:block;color:var(--paper);font-family:var(--f-display);font-weight:500;font-size:.9rem}
+
+/* ============ HERO: BUILD-ON-SCROLL ============ */
+.build.hero{display:block;min-height:0;overflow:visible;background:#0A0F1A}
+.build__pin{position:relative;height:100svh;overflow:hidden;isolation:isolate}
+.build__pin{--stage:#07080A}
+.build__bg{position:absolute;inset:0;z-index:0;background:var(--stage)}
+.build__grid{position:absolute;inset:0;z-index:0;pointer-events:none;opacity:0;
+  background-image:linear-gradient(rgba(110,166,255,.16) 1px,transparent 1px),linear-gradient(90deg,rgba(110,166,255,.16) 1px,transparent 1px),linear-gradient(rgba(110,166,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(110,166,255,.06) 1px,transparent 1px);
+  background-size:240px 240px,240px 240px,48px 48px,48px 48px;background-position:center}
+.build__media{position:absolute;inset:0;z-index:1}
+.build__media > *{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.b-photo{object-position:50% 50%;will-change:clip-path,filter,transform}
+.b-glow{mix-blend-mode:screen;pointer-events:none;opacity:.72}
+.b-svg{pointer-events:none;opacity:0}
+.b-video{z-index:3;display:none}
+.has-video .b-video{display:block}
+.b-final{z-index:4;opacity:0;display:none;pointer-events:none}
+.has-video .b-final{display:block}
+.has-video .b-photo,.has-video .b-glow,.has-video .b-svg{visibility:hidden}
+.b-svg .ln{fill:none;stroke:var(--blue-l);stroke-width:1.6;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:1}
+.b-svg .ln.thin{stroke-width:.8;opacity:.6}
+.b-svg .ln.slab{stroke-width:3.2}
+.b-svg .ax{fill:none;stroke:rgba(110,166,255,.35);stroke-width:.8;vector-effect:non-scaling-stroke;stroke-dasharray:6 6}
+.b-svg text{fill:var(--blue-l);font-family:var(--f-display);font-size:14px}
+.b-svg .dim{font-size:13px;opacity:.8}
+.b-svg .bub{fill:#0B0D10;stroke:var(--blue-l);stroke-width:1;vector-effect:non-scaling-stroke}
+.b-svg .foot rect,.b-svg .cols rect{fill:rgba(110,166,255,.16);stroke:var(--blue-l);stroke-width:1.2;vector-effect:non-scaling-stroke}
+.b-svg .sc{fill:none;stroke:rgba(217,207,191,.38);stroke-width:.7;vector-effect:non-scaling-stroke}
+.build__veil{position:absolute;inset:0;z-index:2;pointer-events:none;background:
+  linear-gradient(180deg,rgba(7,8,10,.6) 0%,rgba(7,8,10,0) 26%,rgba(7,8,10,0) 52%,rgba(7,8,10,.9) 100%)}
+.build__hud{position:absolute;z-index:4;inset-inline:0;top:104px;display:flex;justify-content:space-between;align-items:center;gap:1rem;font-size:.74rem;color:var(--concrete-2);opacity:0}
+.build__bar{display:flex;gap:6px}
+.build__bar i{display:block;width:clamp(28px,4vw,56px);height:2px;background:rgba(255,255,255,.18);position:relative;overflow:hidden}
+.build__bar i::after{content:"";position:absolute;inset:0;background:var(--blue-l);transform:scaleX(var(--p,0));transform-origin:right}
+[dir=ltr] .build__bar i::after{transform-origin:left}
+.build__intro{position:absolute;z-index:5;inset:0;display:flex;flex-direction:column;justify-content:flex-end;max-width:var(--max);margin-inline:auto}
+.build__copy{position:absolute;z-index:5;inset-inline:0;bottom:clamp(1.5rem,6vh,4rem);display:flex;justify-content:space-between;align-items:flex-end;gap:2rem;pointer-events:none}
+.build__words{position:relative;height:clamp(5rem,15vw,14rem);flex:1}
+.bw{position:absolute;inset-inline-start:0;bottom:0;font-family:var(--f-display);font-weight:800;font-size:clamp(4.6rem,15vw,14rem);line-height:.9;letter-spacing:-.02em;white-space:nowrap;color:transparent;-webkit-text-stroke:1.5px rgba(243,240,234,.92);opacity:0}
+.build__panel{list-style:none;margin:0;padding:0;position:relative;width:min(34ch,38vw);height:6.5rem}
+.build__panel li{position:absolute;inset:auto 0 0;opacity:0;border-top:1px solid var(--line-dark);padding-top:1rem}
+.build__panel .n{display:block;font-family:var(--f-display);font-size:.78rem;letter-spacing:.06em;color:var(--blue-l);margin-bottom:.4rem}
+.build__panel p{color:rgba(243,240,234,.86);font-size:var(--step-0);line-height:1.6}
+.build__outro{position:absolute;z-index:6;inset-inline:0;bottom:clamp(2rem,8vh,5rem);display:flex;flex-direction:column;gap:1.4rem;opacity:0;pointer-events:none}
+.build__outro.live{pointer-events:auto}
+.build__outro h2{font-size:var(--step-3);font-weight:800;line-height:1.08;max-width:16ch}
+/* default (no motion): the finished, lit villa with the intro */
+.reduced .build__hud,.reduced .build__copy,.reduced .build__outro{display:none}
+@media (max-width:900px){
+  .build__hud{top:92px}
+  .build__copy{flex-direction:column;align-items:stretch;gap:.6rem}
+  .build__words{flex:none;height:clamp(4.6rem,24vw,7rem)}
+  .bw{font-size:clamp(4rem,23vw,7rem)}
+  .build__panel{width:100%;height:5.6rem}
+  .build__panel p{font-size:.95rem}
+}
+@media (max-aspect-ratio:4/5){
+  .build__media{inset:15% 0 auto;height:54%}
+  .build__media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,var(--stage) 0%,transparent 14%,transparent 86%,var(--stage) 100%);pointer-events:none;z-index:4}
+}
+
+/* ============ PROFILES ============ */
+.profiles{background:var(--ink-2);border-top:1px solid var(--line-dark)}
+.prow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(.8rem,1.6vw,1.4rem);align-items:start}
+.pf{display:flex;flex-direction:column;gap:.9rem;text-align:start;cursor:zoom-in}
+.pf__img{display:block;position:relative;overflow:hidden;aspect-ratio:2/3;background:var(--ink-3);border:1px solid var(--line-dark)}
+.pf__img img{width:100%;height:100%;object-fit:cover;object-position:50% 0;transition:transform 1s var(--ease)}
+.pf__img img[src*="prof-steel"]{object-fit:contain;object-position:50% 50%}
+.pf:hover .pf__img img,.pf:focus-visible .pf__img img{transform:scale(1.04)}
+.pf__img::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 0 var(--blue-l);transition:box-shadow .4s}
+.pf:hover .pf__img::after{box-shadow:inset 0 0 0 2px var(--blue-l)}
+.pf__t{display:flex;gap:.8rem;align-items:baseline}
+.pf__t .n{font-family:var(--f-display);font-size:.78rem;color:var(--blue-l)}
+.pf__t b{font-family:var(--f-display);font-weight:600;font-size:var(--step-0);line-height:1.4}
+@media (max-width:900px){
+  .prow{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:1rem;padding-bottom:.75rem;margin-inline:calc(var(--gutter)*-1);padding-inline:var(--gutter);scrollbar-width:none}
+  .prow::-webkit-scrollbar{display:none}
+  .pf{flex:0 0 68vw;scroll-snap-align:start;min-width:0}
+}
+
+/* ============ GALLERY ============ */
+.gallery{background:var(--ink)}
+.gtabs{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:clamp(1.5rem,3vw,2.5rem)}
+.gtabs button{font-family:var(--f-display);font-size:.9rem;padding:.6rem 1.1rem;min-height:44px;border:1px solid var(--line-dark);border-radius:var(--r);color:var(--concrete-2);transition:background .3s,color .3s,border-color .3s}
+.gtabs button:hover{border-color:var(--paper);color:var(--paper)}
+.gtabs button.on{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+@media (max-width:600px){.gtabs{flex-wrap:nowrap;overflow-x:auto;margin-inline:calc(var(--gutter)*-1);padding-inline:var(--gutter);scrollbar-width:none}.gtabs::-webkit-scrollbar{display:none}.gtabs button{flex:none}}
+.ggrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));grid-auto-flow:dense;gap:clamp(.5rem,1vw,.9rem)}
+.gi.big{grid-column:span 2;grid-row:span 2}
+@media (max-width:600px){.ggrid{grid-template-columns:repeat(2,minmax(0,1fr))}.gi.big{grid-column:1/-1;grid-row:span 1}}
+.gi{display:block;width:100%;aspect-ratio:4/5;position:relative;overflow:hidden;background:var(--ink-3);cursor:zoom-in;text-align:start}
+.gi figure{position:absolute;inset:0}
+.gi.big{aspect-ratio:auto}
+@media (max-width:600px){.gi.big{aspect-ratio:4/3}}
+.gi img,.gi video{width:100%;height:100%;object-fit:cover;display:block;transition:transform .9s var(--ease),opacity .6s}
+.gi:hover img,.gi:hover video{transform:scale(1.035)}
+.gi figcaption{position:absolute;inset-inline:0;bottom:0;padding:2.2rem .9rem .75rem;font-size:.85rem;line-height:1.4;color:#fff;background:linear-gradient(transparent,rgba(7,8,10,.85));opacity:0;transform:translateY(6px);transition:opacity .4s,transform .4s var(--ease)}
+.gi:hover figcaption,.gi:focus-visible figcaption{opacity:1;transform:none}
+@media (hover:none){.gi figcaption{opacity:1;transform:none}}
+.gi .tag{position:absolute;top:.7rem;inset-inline-start:.7rem;font-family:var(--f-display);font-size:.7rem;padding:.25rem .55rem;background:var(--blue);color:#fff;border-radius:var(--r)}
+.gi[hidden]{display:none}
+
+/* ============ LIGHTBOX ============ */
+.lb{position:fixed;inset:0;z-index:300;background:rgba(7,8,10,.94);display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:.5rem;padding:clamp(.5rem,3vw,2rem)}
+.lb[hidden]{display:none}
+.lb__fig{margin:0;display:flex;flex-direction:column;align-items:center;gap:.8rem;min-width:0;height:100%;justify-content:center}
+.lb__fig img,.lb__fig video{max-width:100%;max-height:calc(100svh - 7rem);object-fit:contain;display:block}
+.lb__fig figcaption{color:var(--concrete-2);font-size:.9rem;text-align:center}
+.lb__btn{width:48px;height:48px;border:1px solid var(--line-dark);border-radius:50%;color:#fff;font-size:1.6rem;line-height:1;display:grid;place-items:center;background:rgba(14,16,19,.6);transition:background .3s}
+.lb__btn:hover{background:var(--blue)}
+.lb__x{position:absolute;top:1rem;inset-inline-end:1rem;font-size:1.1rem;z-index:2}
+[dir=rtl] .lb__prev,[dir=rtl] .lb__next{transform:scaleX(-1)}
+@media (max-width:600px){.lb{grid-template-columns:1fr;padding:3.5rem .5rem 1rem}.lb__prev,.lb__next{position:absolute;bottom:1rem;z-index:2}.lb__prev{inset-inline-start:1rem}.lb__next{inset-inline-end:1rem}.lb__fig img,.lb__fig video{max-height:calc(100svh - 10rem)}}
+
+/* ============ ABOUT ============ */
+.light{background:var(--paper);color:var(--ink)}
+.light .eyebrow{color:#5E6166}
+.section{padding-block:clamp(5rem,12vw,10rem)}
+.about__grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(1.5rem,3vw,3rem)}
+.about__statement{grid-column:1/-1;font-size:var(--step-3);font-weight:600;line-height:1.25;max-width:22ch;margin-top:1.5rem}
+[dir=ltr] .about__statement{max-width:24ch}
+.about__statement .muted{color:#A29C92}
+.about__statement .word{display:inline-block}
+.about__img{grid-column:1/6;margin-top:clamp(2rem,5vw,5rem);position:relative;overflow:hidden;aspect-ratio:4/5}
+.about__img img{width:100%;height:115%;object-fit:cover}
+.about__body{grid-column:7/-1;margin-top:clamp(2rem,5vw,5rem);display:flex;flex-direction:column;gap:2rem;justify-content:space-between}
+.about__body p{font-size:var(--step-1);line-height:1.8;color:#2B2E33;max-width:40ch}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line-light)}
+.stat{padding:1.5rem 0 0;padding-inline-end:1rem}
+.stat + .stat{border-inline-start:1px solid var(--line-light);padding-inline-start:1.25rem}
+.stat b{display:block;font-family:var(--f-display);font-size:var(--step-3);font-weight:700;line-height:1;color:var(--ink)}
+.stat b sup{font-size:.45em;color:var(--blue);vertical-align:top;margin-inline-start:.1em}
+.stat > span{display:block;margin-top:.75rem;font-size:.9rem;color:#5E6166;line-height:1.5}
+
+/* ============ SERVICES ============ */
+.head{display:flex;justify-content:space-between;align-items:end;gap:2rem;flex-wrap:wrap;margin-bottom:clamp(2.5rem,5vw,4.5rem)}
+.head h2{font-size:var(--step-3);max-width:16ch;margin-top:1rem}
+.head p{max-width:38ch;color:var(--concrete-2)}
+.light .head p{color:#5E6166}
+.svc{list-style:none;margin:0;padding:0;border-top:1px solid var(--line-dark);position:relative}
+.svc li{border-bottom:1px solid var(--line-dark)}
+.svc a{display:grid;grid-template-columns:4rem minmax(0,1.2fr) minmax(0,1fr) 3rem;align-items:center;gap:1.5rem;padding:clamp(1.4rem,2.5vw,2.2rem) 0;position:relative;transition:padding .5s var(--ease),color .4s}
+.svc .num{font-family:var(--f-display);font-size:.8rem;color:var(--concrete)}
+.svc h3{font-size:var(--step-2);font-weight:600;transition:transform .6s var(--ease)}
+.svc p{color:var(--concrete-2);font-size:.95rem;line-height:1.65}
+.svc .go{width:3rem;height:3rem;border:1px solid var(--line-dark);border-radius:50%;display:grid;place-items:center;transition:background .4s,border-color .4s,transform .5s var(--ease)}
+.svc .go svg{width:1rem;height:1rem}
+[dir=rtl] .svc .go svg{transform:scaleX(-1)}
+.svc .thumb{display:none}
+.svc a:hover h3{transform:translateX(-12px)}
+[dir=ltr] .svc a:hover h3{transform:translateX(12px)}
+.svc a:hover .go{background:var(--blue);border-color:var(--blue);transform:rotate(-45deg)}
+[dir=rtl] .svc a:hover .go{transform:rotate(45deg)}
+.svc-float{position:fixed;top:0;left:0;z-index:20;width:300px;aspect-ratio:4/5;pointer-events:none;overflow:hidden;opacity:0;transform:translate(-50%,-50%) scale(.85);transition:opacity .35s,transform .45s var(--ease);border-radius:var(--r)}
+.svc-float.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.svc-float img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.08);transition:opacity .45s,transform 1.6s var(--ease)}
+.svc-float img.on{opacity:1;transform:scale(1)}
+.svc-float .svc-count{position:absolute;z-index:2;inset-inline-start:.8rem;bottom:.9rem;font-family:var(--f-display);font-size:.75rem;letter-spacing:.06em;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.6);direction:ltr;unicode-bidi:isolate}
+.svc-float .svc-bar{position:absolute;z-index:2;inset-inline:0;bottom:0;height:3px;background:rgba(255,255,255,.2)}
+.svc-float .svc-bar::after{content:"";position:absolute;inset:0;background:var(--blue-l);transform:scaleX(0);transform-origin:right}
+[dir=ltr] .svc-float .svc-bar::after{transform-origin:left}
+.svc-float .svc-bar.run::after{animation:svcbar var(--svc-t,1.2s) linear forwards}
+@keyframes svcbar{to{transform:scaleX(1)}}
+.svc-extra{margin-top:2rem;display:flex;flex-wrap:wrap;gap:.6rem}
+.chip{font-size:.85rem;border:1px solid var(--line-dark);padding:.45rem .9rem;border-radius:99px;color:var(--concrete-2)}
+
+/* ============ PROJECTS (horizontal) ============ */
+.projects{position:relative;background:var(--ink-2);overflow:hidden}
+.projects__pin{height:100svh;display:flex;flex-direction:column;justify-content:center;gap:clamp(1.5rem,3vh,2.5rem);padding-block:100px 2rem}
+.projects .head{margin-bottom:0}
+.track{display:flex;gap:clamp(1rem,2vw,2rem);padding-inline:var(--gutter);will-change:transform}
+.pcard{position:relative;flex:none;width:clamp(300px,42vw,640px);color:var(--paper)}
+.pcard.tall{width:clamp(260px,28vw,420px)}
+.pcard__img{position:relative;overflow:hidden;height:min(56vh,560px);background:var(--ink-3)}
+.pcard__img img{width:100%;height:100%;object-fit:cover;transform:scale(1.08);transition:transform 1.2s var(--ease)}
+.pcard:hover .pcard__img img{transform:scale(1.02)}
+.pcard__img::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(0,0,0,.55))}
+.pcard__status{position:absolute;z-index:2;top:1rem;inset-inline-start:1rem;font-size:.75rem;font-family:var(--f-display);padding:.35rem .7rem;background:rgba(14,16,19,.65);backdrop-filter:blur(8px);border:1px solid var(--line-dark)}
+.pcard__status.live::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#F2B24C;margin-inline-end:.45rem;vertical-align:middle;animation:pulse 1.6s infinite}
+@keyframes pulse{50%{opacity:.25}}
+.pcard__info{display:flex;justify-content:space-between;align-items:start;gap:1rem;padding-top:1.1rem}
+.pcard h3{font-size:var(--step-1);font-weight:600}
+.pcard dl{margin:.35rem 0 0;display:flex;flex-wrap:wrap;gap:.2rem 1.25rem;font-size:.85rem;color:var(--concrete-2)}
+.pcard dt{display:none}
+.pcard dd{margin:0}
+.pcard .idx{font-family:var(--f-display);font-size:.8rem;color:var(--concrete)}
+.pcard--end{width:clamp(260px,26vw,380px);display:flex;flex-direction:column;justify-content:center;gap:1.5rem;border:1px solid var(--line-dark);padding:2rem;height:min(56vh,560px)}
+.pcard--end h3{font-size:var(--step-2)}
+.progress{height:1px;background:var(--line-dark);margin-inline:var(--gutter);position:relative}
+.progress i{position:absolute;inset-block:0;inset-inline-start:0;width:100%;background:var(--paper);transform:scaleX(0);transform-origin:right}
+[dir=ltr] .progress i{transform-origin:left}
+
+/* ============ RECORD ============ */
+.fcredit{margin-top:.9rem;justify-content:center;font-size:.72rem;color:rgba(255,255,255,.38);display:flex;flex-wrap:wrap;gap:.35rem .9rem;align-items:center}
+.fcredit a{color:inherit;text-decoration:none;border-bottom:1px solid transparent;transition:color .3s,border-color .3s}
+.fcredit a:hover{color:rgba(255,255,255,.8);border-color:currentColor}
+.record{list-style:none;margin:0;padding:0;border-top:1px solid var(--line-light)}
+.record li{display:grid;grid-template-columns:3rem minmax(0,1.6fr) minmax(0,1fr) minmax(0,.7fr);gap:1.5rem;align-items:baseline;padding:1.15rem 0;border-bottom:1px solid var(--line-light);transition:background .3s,padding .4s var(--ease)}
+.record li:hover{background:#E9E5DD;padding-inline:1rem}
+.record .n{font-family:var(--f-display);font-size:.78rem;color:#8A857C}
+.record b{font-family:var(--f-display);font-weight:500;font-size:var(--step-0)}
+.record span{color:#5E6166;font-size:.92rem}
+.record .tag{justify-self:end;font-size:.78rem;font-family:var(--f-display);color:var(--blue);border:1px solid rgba(0,74,173,.3);padding:.2rem .65rem;border-radius:99px;white-space:nowrap}
+.record-more{margin-top:2rem;display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;color:#5E6166;font-size:.9rem}
+
+/* ============ VALUES (sticky split) ============ */
+.values{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(2rem,5vw,6rem)}
+.values__sticky{position:sticky;top:110px;align-self:start}
+.values__sticky h2{font-size:var(--step-3);margin-top:1rem;max-width:12ch}
+.values__img{margin-top:2.5rem;aspect-ratio:4/3;overflow:hidden;position:relative}
+.values__img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s var(--ease),transform 1.4s var(--ease);transform:scale(1.06)}
+.values__img img.on{opacity:1;transform:scale(1)}
+.vlist{list-style:none;margin:0;padding:0}
+.vlist li{padding-block:clamp(2.5rem,7vh,4.5rem);border-top:1px solid var(--line-light);opacity:.35;transition:opacity .6s}
+.vlist li.on{opacity:1}
+.vlist .n{font-family:var(--f-display);font-size:.8rem;color:var(--blue)}
+.vlist h3{font-size:var(--step-2);margin:.8rem 0 1rem;font-weight:600}
+.vlist p{color:#4A4D52;max-width:42ch}
+
+/* ============ CREDENTIALS ============ */
+.creds{background:var(--stone);color:var(--ink)}
+.creds .eyebrow{color:#5E5A52}
+.cgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid rgba(14,16,19,.18);border-inline-start:1px solid rgba(14,16,19,.18)}
+.cred{position:relative;padding:2rem 1.5rem 1.75rem;border-inline-end:1px solid rgba(14,16,19,.18);border-bottom:1px solid rgba(14,16,19,.18);min-height:200px;display:flex;flex-direction:column;justify-content:space-between;gap:1.5rem;overflow:hidden;isolation:isolate;transition:color .45s}
+.cred::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--ink);transform:scaleY(0);transform-origin:bottom;transition:transform .6s var(--ease)}
+.cred:hover{color:var(--paper)}
+.cred:hover::before{transform:scaleY(1)}
+.cred svg{width:28px;height:28px;stroke:currentColor;fill:none;stroke-width:1.3}
+.cred h3{font-size:1.05rem;font-weight:600;line-height:1.4}
+.cred small{display:block;font-size:.82rem;opacity:.7;margin-top:.35rem}
+.cred.feat{grid-column:span 2;background:var(--blue);color:#fff}
+.cred.feat::before{background:var(--blue-d)}
+.cred.feat h3{font-size:var(--step-1)}
+.partners{margin-top:clamp(3rem,6vw,5rem);display:grid;grid-template-columns:auto 1fr;gap:2rem;align-items:center}
+.plogos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:rgba(14,16,19,.15);border:1px solid rgba(14,16,19,.15)}
+.plogos div{background:var(--stone);min-height:7.5rem;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.35rem;text-align:center;padding:1rem .8rem}
+.plogos div img{max-height:64px;max-width:min(85%,230px);object-fit:contain;filter:grayscale(1);opacity:.8;transition:filter .4s,opacity .4s}
+.plogos div:hover img{filter:none;opacity:1}
+.plogos b{font-family:var(--f-display);font-weight:600;font-size:.9rem;line-height:1.35;color:var(--ink)}
+.plogos small{font-size:.74rem;line-height:1.4;color:#6B665D}
+
+/* ============ CTA ============ */
+.cta{position:relative;background:var(--blue);color:#fff;overflow:hidden}
+.cta__bg{position:absolute;inset:0;opacity:.14;mix-blend-mode:luminosity}
+.cta__bg img{width:100%;height:100%;object-fit:cover}
+.cta .wrap{position:relative;z-index:1}
+.cta h2{font-size:var(--step-4);font-weight:800;line-height:1.02;max-width:12ch}
+.cta__row{display:flex;justify-content:space-between;align-items:end;gap:2rem;flex-wrap:wrap;margin-top:3rem;padding-top:2rem;border-top:1px solid rgba(255,255,255,.25)}
+.cta__row p{max-width:40ch;color:rgba(255,255,255,.85)}
+.cta .btn--blue{background:#fff;color:var(--blue)}
+.cta .btn--blue::before{background:var(--ink)}
+.qform{margin-top:clamp(2.5rem,5vw,4rem);padding:clamp(1.25rem,3vw,2.25rem);background:rgba(7,8,10,.22);border:1px solid rgba(255,255,255,.22);border-radius:var(--r)}
+.qform h3{font-size:var(--step-2);margin-bottom:1.25rem}
+.qgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+.qgrid .wide{grid-column:1/-1}
+.qgrid label{display:flex;flex-direction:column;gap:.4rem;font-size:.85rem;color:rgba(255,255,255,.85)}
+.qgrid input,.qgrid select,.qgrid textarea{font:inherit;font-size:16px;color:#fff;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.3);border-radius:var(--r);padding:.75rem .85rem;min-height:48px;width:100%}
+.qgrid select option{color:var(--ink)}
+.qgrid input:focus,.qgrid select:focus,.qgrid textarea:focus{outline:2px solid #fff;outline-offset:1px;background:rgba(255,255,255,.14)}
+.qgrid .bad{border-color:#FFB4A8;background:rgba(255,120,100,.12)}
+.qfoot{display:flex;align-items:center;gap:1.25rem;flex-wrap:wrap;margin-top:1.5rem}
+.qfoot p{font-size:.88rem;color:rgba(255,255,255,.8);max-width:46ch}
+.qfoot p.err{color:#FFD3CC}
+@media (max-width:900px){.qgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.qgrid{grid-template-columns:1fr}}
+.cta .btn--blue:hover{color:#fff}
+
+/* ============ FOOTER ============ */
+.footer{background:var(--ink);padding-block:clamp(4rem,8vw,6rem) 2rem}
+.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:2.5rem}
+.footer h4{font-size:.8rem;font-weight:500;color:var(--concrete);letter-spacing:.06em;margin-bottom:1.25rem}
+.footer ul{list-style:none;margin:0;padding:0;display:grid;gap:.6rem;font-size:.95rem}
+.footer .ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+.footer p{color:var(--concrete-2);font-size:.95rem;max-width:34ch;margin-top:1.25rem}
+.fbottom{margin-top:clamp(3rem,6vw,5rem);padding-top:1.5rem;border-top:1px solid var(--line-dark);display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.8rem;color:var(--concrete)}
+.bigname{font-family:var(--f-display);font-weight:800;font-size:clamp(3rem,13vw,13rem);line-height:.9;letter-spacing:-.03em;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.14);margin-top:clamp(2rem,5vw,4rem);white-space:nowrap;overflow:hidden}
+.wa{position:fixed;z-index:80;inset-block-end:1.25rem;inset-inline-start:1.25rem;width:56px;height:56px;border-radius:50%;background:#1FAF5A;display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.35);transition:transform .4s var(--ease)}
+.wa:hover{transform:scale(1.08)}
+.wa svg{width:28px;height:28px;fill:#fff}
+.demo-note{display:inline-block;font-size:.7rem;font-family:var(--f-display);color:#8A6A20;background:#F6E7C1;padding:.1rem .45rem;border-radius:3px;margin-inline-start:.4rem;vertical-align:middle}
+
+/* ============ REVEAL HELPERS ============ */
+.rv{opacity:0;transform:translateY(28px)}
+.mask{clip-path:inset(100% 0 0 0)}
+.no-js .rv,.reduced .rv{opacity:1;transform:none}
+.no-js .mask,.reduced .mask{clip-path:none}
+
+/* ============ RESPONSIVE ============ */
+@media (max-width:1100px){
+  .nav__links{display:none}
+  .burger{display:block}
+  .nav__actions .btn{display:none}
+  .fgrid{grid-template-columns:1fr 1fr}
+  .cgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .plogos{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .partners{grid-template-columns:1fr}
+}
+@media (max-width:900px){
+  .hero__bottom{grid-template-columns:1fr}
+  .hero__meta{display:none}
+  .about__img,.about__body{grid-column:1/-1}
+  .about__img{aspect-ratio:4/3}
+  .svc a{grid-template-columns:minmax(0,1fr) 3rem;gap:.75rem 1rem}
+  .svc .num{display:none}
+  .svc p{grid-column:1/-1;grid-row:3}
+  .svc .thumb{display:block;grid-column:1/-1;grid-row:2;aspect-ratio:16/9;overflow:hidden}
+  .svc .thumb{position:relative}
+  .svc .thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s}
+  .svc .thumb img.on{opacity:1}
+  .svc .thumb img:first-child{position:relative}
+  .svc-float{display:none}
+  .projects__pin{height:auto;padding-block:5rem}
+  .track{flex-direction:column;transform:none!important}
+  .pcard,.pcard.tall,.pcard--end{width:100%}
+  .pcard__img{height:auto;aspect-ratio:4/3}
+  .progress{display:none}
+  .record li{grid-template-columns:2rem minmax(0,1fr) auto;gap:.25rem .75rem}
+  .record li span{grid-column:2;grid-row:2}
+  .record .tag{grid-column:3;grid-row:1}
+  .values{grid-template-columns:1fr}
+  .values__sticky{position:relative;top:0}
+  .vlist li{opacity:1}
+  .stats{grid-template-columns:1fr}
+  .stat + .stat{border-inline-start:0;padding-inline-start:0;border-top:1px solid var(--line-light);margin-top:1.25rem}
+}
+@media (max-width:560px){
+  .cgrid{grid-template-columns:1fr}.cred.feat{grid-column:auto}
+  .fgrid{grid-template-columns:1fr}
+  .brand small{display:none}
+  .hero__ctas .btn{flex:1;justify-content:center}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+  .hero__media img{transform:none}
+}
+</style>
+</head>
+<body class="no-js">
+<a href="#main" class="skip" data-i18n="skip">تخطَّ إلى المحتوى</a>
+
+<!-- Loader: the logo's tower silhouette drawn as lines -->
+<div class="loader" aria-hidden="true">
+  <div class="loader__in">
+    <svg viewBox="0 0 60 80"><path pathLength="1" d="M8 78V30C8 22 14 18 18 18S28 22 28 30V78M22 78V14C22 6 26 2 30 2S38 6 38 14V78M32 78V30C32 22 38 18 42 18S52 22 52 30V78M2 78H58"/></svg>
+    <div class="loader__bar"><i></i></div>
+  </div>
+</div>
+
+<!-- NAV -->
+<header class="nav" id="nav">
+  <div class="wrap nav__in">
+    <a href="#top" class="brand" aria-label="روابي الإنشاءات — الرئيسية">
+      <img src="img/logo-white.png" alt="" width="34" height="41">
+      <span><b data-i18n="brand">روابي الإنشاءات</b><small data-i18n="brandSub">للمقاولات العامة</small></span>
+    </a>
+    <nav aria-label="القائمة الرئيسية">
+      <ul class="nav__links">
+        <li><a class="ul" href="#about" data-i18n="nAbout">من نحن</a></li>
+        <li><a class="ul" href="#services" data-i18n="nServices">خدماتنا</a></li>
+        <li><a class="ul" href="#projects" data-i18n="nProjects">المشاريع</a></li>
+        <li><a class="ul" href="#gallery" data-i18n="nGallery">معرض الأعمال</a></li>
+        <li><a class="ul" href="#credentials" data-i18n="nQuality">الجودة والاعتماد</a></li>
+        <li><a class="ul" href="#contact" data-i18n="nContact">تواصل معنا</a></li>
+      </ul>
+    </nav>
+    <div class="nav__actions">
+      <button class="lang" id="langBtn" type="button" aria-label="Switch to English">EN</button>
+      <a href="#contact" class="btn btn--blue magnetic"><span data-i18n="quote">اطلب عرض سعر</span></a>
+      <button class="burger" id="burger" type="button" aria-label="فتح القائمة" aria-expanded="false" aria-controls="mobileMenu"><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+<div class="mobile-menu" id="mobileMenu">
+  <ol>
+    <li><a href="#about" data-i18n="nAbout">من نحن</a></li>
+    <li><a href="#services" data-i18n="nServices">خدماتنا</a></li>
+    <li><a href="#projects" data-i18n="nProjects">المشاريع</a></li>
+    <li><a href="#gallery" data-i18n="nGallery">معرض الأعمال</a></li>
+    <li><a href="#credentials" data-i18n="nQuality">الجودة والاعتماد</a></li>
+    <li><a href="#contact" data-i18n="nContact">تواصل معنا</a></li>
+  </ol>
+  <a data-wa href="https://wa.me/966507965206" class="btn btn--blue" target="_blank" rel="noopener"><span data-i18n="waCta">تواصل عبر واتساب</span></a>
+</div>
+
+<main id="main">
+<!-- ============ HERO: الفيلا تُبنى مع التمرير ============ -->
+<section class="hero build" id="top" aria-labelledby="heroTitle">
+  <div class="build__pin">
+    <div class="build__bg"></div>
+    <div class="build__grid"></div>
+
+    <div class="build__media" aria-hidden="true">
+      <!-- فيديو البناء (اختياري): يُفعَّل من HERO_VIDEO في السكربت -->
+      <img class="b-photo" src="img/front.webp" alt="" width="1400" height="1050" fetchpriority="high">
+      <svg class="b-glow" viewBox="0 0 1400 1050" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <radialGradient id="gw"><stop offset="0" stop-color="#FFD08A" stop-opacity=".95"/><stop offset=".45" stop-color="#FFB45C" stop-opacity=".35"/><stop offset="1" stop-color="#FF9A3C" stop-opacity="0"/></radialGradient>
+        </defs>
+        <g class="gl"><circle cx="696" cy="430" r="230" fill="url(#gw)"/></g>
+        <g class="gl"><circle cx="477" cy="330" r="110" fill="url(#gw)"/><circle cx="904" cy="330" r="110" fill="url(#gw)"/></g>
+        <g class="gl"><circle cx="477" cy="500" r="110" fill="url(#gw)"/><circle cx="904" cy="500" r="110" fill="url(#gw)"/></g>
+        <g class="gl"><circle cx="664" cy="720" r="130" fill="url(#gw)"/><circle cx="245" cy="700" r="70" fill="url(#gw)"/><circle cx="508" cy="700" r="80" fill="url(#gw)"/><circle cx="1230" cy="690" r="70" fill="url(#gw)"/></g>
+        <g class="gl"><circle cx="300" cy="880" r="70" fill="url(#gw)"/><circle cx="440" cy="880" r="60" fill="url(#gw)"/><circle cx="560" cy="880" r="60" fill="url(#gw)"/><circle cx="840" cy="880" r="60" fill="url(#gw)"/><circle cx="1000" cy="880" r="60" fill="url(#gw)"/><circle cx="1180" cy="880" r="70" fill="url(#gw)"/></g>
+      </svg>
+      <svg class="b-svg" viewBox="0 0 1400 1050" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <pattern id="hatch" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="14" stroke="#6EA6FF" stroke-width="1.2" opacity=".55"/></pattern>
+        </defs>
+        <!-- محاور الشبكة -->
+        <g class="axes">
+          <line class="ax" x1="220" y1="60" x2="220" y2="1010"/><line class="ax" x1="582" y1="60" x2="582" y2="1010"/>
+          <line class="ax" x1="808" y1="60" x2="808" y2="1010"/><line class="ax" x1="1135" y1="60" x2="1135" y2="1010"/>
+          <line class="ax" x1="40" y1="245" x2="1360" y2="245"/><line class="ax" x1="40" y1="625" x2="1360" y2="625"/>
+          <circle class="bub" cx="220" cy="44" r="16"/><text x="220" y="49" text-anchor="middle">A</text>
+          <circle class="bub" cx="582" cy="44" r="16"/><text x="582" y="49" text-anchor="middle">B</text>
+          <circle class="bub" cx="808" cy="44" r="16"/><text x="808" y="49" text-anchor="middle">C</text>
+          <circle class="bub" cx="1135" cy="44" r="16"/><text x="1135" y="49" text-anchor="middle">D</text>
+          <circle class="bub" cx="24" cy="245" r="16"/><text x="24" y="250" text-anchor="middle">1</text>
+          <circle class="bub" cx="24" cy="625" r="16"/><text x="24" y="630" text-anchor="middle">2</text>
+        </g>
+        <!-- 01 الأساسات -->
+        <g class="found">
+          <path class="ln" pathLength="1" d="M60 915H1340"/>
+          <rect class="dig" x="160" y="915" width="1040" height="78" fill="url(#hatch)"/>
+          <g class="foot">
+            <rect x="185" y="921" width="70" height="44"/><rect x="347" y="921" width="70" height="44"/><rect x="527" y="921" width="70" height="44"/>
+            <rect x="660" y="921" width="70" height="44"/><rect x="793" y="921" width="70" height="44"/><rect x="963" y="921" width="70" height="44"/><rect x="1100" y="921" width="70" height="44"/>
+          </g>
+          <text class="dim" x="1215" y="960">-1.50</text><text class="dim" x="1215" y="910">±0.00</text>
+        </g>
+        <!-- 02 الهيكل -->
+        <g class="frame">
+          <g class="cols">
+            <rect x="213" y="245" width="14" height="670"/><rect x="375" y="200" width="14" height="715"/><rect x="535" y="200" width="14" height="715"/>
+            <rect x="575" y="138" width="14" height="777"/><rect x="801" y="138" width="14" height="777"/><rect x="833" y="200" width="14" height="715"/>
+            <rect x="991" y="200" width="14" height="715"/><rect x="1128" y="245" width="14" height="670"/>
+          </g>
+          <path class="ln slab" pathLength="1" d="M206 625H1149"/>
+          <path class="ln slab" pathLength="1" d="M206 418H1149"/>
+          <path class="ln slab" pathLength="1" d="M206 245H392M368 200H556M568 138H822M826 200H1012M985 245H1149"/>
+          <path class="sc" d=""/>
+        </g>
+        <!-- المخطط المعماري للواجهة -->
+        <g class="elev">
+          <path class="ln" pathLength="1" d="M220 625V245H382M542 245H582M808 245H840M998 245H1135V625"/>
+          <path class="ln" pathLength="1" d="M582 625V138H808V625"/>
+          <path class="ln" pathLength="1" d="M382 625V200H542V625"/>
+          <path class="ln" pathLength="1" d="M840 625V200H998V625"/>
+          <path class="ln" pathLength="1" d="M628 575V248H764V575Z"/>
+          <path class="ln thin" pathLength="1" d="M673 248V575M718 248V575M628 330H764M628 420H764"/>
+          <path class="ln" pathLength="1" d="M432 378V276H522V378ZM432 552V442H522V552Z"/>
+          <path class="ln" pathLength="1" d="M858 378V276H950V378ZM858 552V442H950V552Z"/>
+          <path class="ln" pathLength="1" d="M0 578H385V850M612 850V576H776V850M1022 860V580H1368V860"/>
+          <path class="ln" pathLength="1" d="M385 628H612M776 628H1022"/>
+          <path class="ln thin" pathLength="1" d="M632 830V606H696V830M245 600V820M487 628V800M530 628V800"/>
+        </g>
+      </svg>
+    </div>
+
+    <div class="build__veil"></div>
+
+    <!-- HUD: اسم المشروع + مؤشر المراحل -->
+    <div class="build__hud wrap" aria-hidden="true">
+      <span class="mono" data-i18n="hudLabel">VILLA · AL-BASATEEN · JEDDAH</span>
+      <div class="build__bar"><i></i><i></i><i></i><i></i></div>
+    </div>
+
+    <!-- المقدمة -->
+    <div class="wrap hero__content build__intro">
+      <div class="hero__top">
+        <span class="eyebrow hrv" data-i18n="heroEyebrow">مقاولات عامة · جدة ومكة المكرمة</span>
+        <div class="hero__meta hrv">
+          <div><span data-i18n="metaExp">خبرة</span><b data-i18n="metaExpV">أكثر من 20 عاماً</b></div>
+          <div><span data-i18n="metaSca">عضو</span><b data-i18n="metaScaV">الهيئة السعودية للمقاولين</b></div>
+          <div><span data-i18n="metaCr">سجل تجاري</span><b class="mono">4031265253</b></div>
+        </div>
+      </div>
+      <h1 id="heroTitle"></h1>
+      <div class="hero__bottom">
+        <p class="hero__lead hrv" data-i18n="heroLead">من الحفر والخرسانة إلى آخر لمسة تشطيب — ننفّذ المباني السكنية والتجارية والحكومية بفريق واحد، ومواصفات لا تقبل الاجتهاد، والتزام بالمواعيد.</p>
+        <div class="hero__ctas hrv">
+          <a href="#projects" class="btn btn--blue magnetic"><span data-i18n="ctaProjects">استكشف مشاريعنا</span><svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
+          <a data-wa href="https://wa.me/966507965206" class="btn btn--ghost magnetic" target="_blank" rel="noopener"><span data-i18n="ctaTalk">ناقش مشروعك</span></a>
+        </div>
+      </div>
+      <div class="scroll-cue hrv" style="margin-top:2rem"><i></i><span data-i18n="scrollBuild">مرّر لتشاهد البناء</span></div>
+    </div>
+
+    <!-- المراحل الأربع -->
+    <div class="build__copy wrap" aria-hidden="true">
+      <div class="build__words">
+        <span class="bw" data-i18n="bw1">نؤسِّس</span><span class="bw" data-i18n="bw2">نشيِّد</span><span class="bw" data-i18n="bw3">نكسو</span><span class="bw" data-i18n="bw4">نُضيء</span>
+      </div>
+      <ol class="build__panel">
+        <li><span class="n">01 / 04</span><p data-i18n="bd1">حفر وإحلال تربة، وقواعد خرسانية محسوبة قبل أي شيء آخر.</p></li>
+        <li><span class="n">02 / 04</span><p data-i18n="bd2">أعمدة وأسقف وهيكل خرساني ينفَّذ كما في المخطط حرفياً.</p></li>
+        <li><span class="n">03 / 04</span><p data-i18n="bd3">حجر ترافرتين، خشب، ألمنيوم وزجاج — الواجهة تأخذ شكلها.</p></li>
+        <li><span class="n">04 / 04</span><p data-i18n="bd4">إضاءة معمارية دافئة وتسليم مكتمل التفاصيل.</p></li>
+      </ol>
+    </div>
+
+    <!-- الخاتمة -->
+    <div class="build__outro wrap">
+      <span class="eyebrow" data-i18n="outEyebrow">فيلا البساتين · جدة — مكتمل</span>
+      <h2 data-i18n="outTitle">من أرض فاضية<br>إلى بيت يضيء الحي.</h2>
+      <div class="hero__ctas">
+        <a href="#contact" class="btn btn--blue magnetic"><span data-i18n="outCta">ابدأ مشروعك معنا</span><svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
+        <a href="#projects" class="btn btn--ghost magnetic"><span data-i18n="ctaProjects">استكشف مشاريعنا</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROFILES (ملفات المؤسسة) ============ -->
+<section class="profiles section" id="profiles" aria-labelledby="profTitle">
+  <div class="wrap">
+    <div class="head">
+      <div><span class="eyebrow rv" data-i18n="profEyebrow">بروفايل المؤسسة</span><h2 id="profTitle" class="rv" data-i18n="profTitle">روابي وأقسامها في لمحة.</h2></div>
+      <p class="rv" data-i18n="profLead">الملف الأساسي للمؤسسة وملفات أقسامها المتخصصة — اضغط على أي ملف لعرضه كاملاً.</p>
+    </div>
+    <div class="prow" id="profRow">
+      <button type="button" class="pf pf--main rv" data-lb data-src="img/prof/prof-main.webp" data-cap="pf1"><span class="pf__img"><img src="img/prof/prof-main.webp" alt="البروفايل الأساسي لمؤسسة روابي الإنشاءات" loading="lazy" width="1024" height="1536" data-i18n-alt="pf1"></span><span class="pf__t"><span class="n">01</span><b data-i18n="pf1">البروفايل الأساسي للمؤسسة</b></span></button>
+      <button type="button" class="pf rv" data-lb data-src="img/prof/prof-alu.webp" data-cap="pf2"><span class="pf__img"><img src="img/prof/prof-alu.webp" alt="قطاع الألمنيوم والشبابيك والزجاج السكوريت" loading="lazy" width="1024" height="1536" data-i18n-alt="pf2"></span><span class="pf__t"><span class="n">02</span><b data-i18n="pf2">قطاع الألمنيوم والزجاج السكوريت</b></span></button>
+      <button type="button" class="pf rv" data-lb data-src="img/prof/prof-steel.webp" data-cap="pf3"><span class="pf__img"><img src="img/prof/prof-steel.webp" alt="أعمال الحدادة المتكاملة" loading="lazy" width="1254" height="1254" data-i18n-alt="pf3"></span><span class="pf__t"><span class="n">03</span><b data-i18n="pf3">أعمال الحدادة المتكاملة</b></span></button>
+      <button type="button" class="pf rv" data-lb data-src="img/prof/prof-cladding.webp" data-cap="pf4"><span class="pf__img"><img src="img/prof/prof-cladding.webp" alt="أعمال الكلادينج للواجهات" loading="lazy" width="1024" height="1536" data-i18n-alt="pf4"></span><span class="pf__t"><span class="n">04</span><b data-i18n="pf4">أعمال الكلادينج للواجهات</b></span></button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section class="light section" id="about" aria-labelledby="aboutTitle">
+  <div class="wrap about__grid">
+    <span class="eyebrow rv" style="grid-column:1/-1" data-i18n="aboutEyebrow">من نحن</span>
+    <h2 class="about__statement" id="aboutTitle" data-i18n="aboutStatement">مؤسسة سعودية تبني <span class="muted">المساكن والمدارس والمباني الحكومية والتجارية —</span> وتُسلِّمها كما رُسمت.</h2>
+    <figure class="about__img mask" style="margin-inline:0;margin-bottom:0">
+      <img src="img/top.webp" alt="مدخل فيلا البساتين من الأعلى: حجر ترافرتين وخشب وزجاج" loading="lazy" width="1400" height="1050" data-speed="-0.12" data-i18n-alt="aboutAlt">
+    </figure>
+    <div class="about__body">
+      <p class="rv" data-i18n="aboutP">يتركز نشاط روابي الإنشاءات في المقاولات العامة: إنشاء المباني السكنية والحكومية والمجمعات التجارية، وترميمها وتشطيبها. نعمل في جدة ومكة المكرمة وفي نطاق مناطق المملكة، وقد ساهمنا كمقاول باطن في عدد من المشاريع الحكومية، إلى جانب أعمال الهناجر والمستودعات والحدائق.</p>
+      <div class="stats rv">
+        <div class="stat"><b><span class="count" id="stYears" data-to="20">20</span><sup>+</sup></b><span data-i18n="s1">عاماً من الخبرة في المقاولات</span></div>
+        <div class="stat"><b><span class="count" id="stTotal" data-to="23">23</span></b><span data-i18n="s2">مشروعاً منفّذاً: 14 في مكة المكرمة و9 في جدة</span></div>
+        <div class="stat"><b class="mono" id="stMember">2028</b><span data-i18n="s3">عضويتنا في الهيئة السعودية للمقاولين سارية حتى</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SERVICES ============ -->
+<section class="section" id="services" aria-labelledby="svcTitle">
+  <div class="wrap">
+    <div class="head">
+      <div><span class="eyebrow rv" data-i18n="svcEyebrow">خدماتنا</span><h2 id="svcTitle" class="rv" data-i18n="svcTitle">ست حِرف، فريق واحد، مسؤولية واحدة.</h2></div>
+      <p class="rv" data-i18n="svcLead">بدلاً من توزيع مشروعك على عدة مقاولين، ننفّذ الهيكل والواجهات والأعمال المعدنية والنجارة والتشطيب ضمن جدول زمني واحد.</p>
+    </div>
+    <ul class="svc" id="svcList"></ul>
+    <div class="svc-extra rv" id="svcMore"></div>
+  </div>
+  <div class="svc-float" id="svcFloat" aria-hidden="true"></div>
+</section>
+
+<!-- ============ FEATURED PROJECTS ============ -->
+<section class="projects" id="projects" aria-labelledby="prjTitle">
+  <div class="projects__pin">
+    <div class="wrap head">
+      <div><span class="eyebrow" data-i18n="prjEyebrow">مشاريع مختارة</span><h2 id="prjTitle" data-i18n="prjTitle">أعمال تتحدث عنّا.</h2></div>
+      <p data-i18n="prjLead">فلل سكنية في جدة نفّذناها من الهيكل حتى الإضاءة — كل صورة هنا من موقع العمل، لا من مكتبة صور.</p>
+    </div>
+    <div class="track" id="track">
+      <div class="pcard pcard--end">
+        <h3 data-i18n="endT">هذه مجرد بداية الملف.</h3>
+        <p style="color:var(--concrete-2)" data-i18n="endP">مبانٍ إدارية وتجارية في مكة، مطاعم على الواجهة البحرية، ومشاريع صيانة حكومية.</p>
+        <a href="#gallery" class="btn btn--ghost"><span data-i18n="endB">سجل الأعمال الكامل</span><svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
+      </div>
+    </div>
+    <div class="progress"><i id="prjProg"></i></div>
+  </div>
+</section>
+
+<!-- ============ GALLERY (معرض الأعمال) ============ -->
+<section class="gallery section" id="gallery" aria-labelledby="galTitle">
+  <div class="wrap">
+    <div class="head">
+      <div><span class="eyebrow rv" data-i18n="galEyebrow">معرض الأعمال</span><h2 id="galTitle" class="rv" data-i18n="galTitle">من موقع العمل، مباشرة.</h2></div>
+      <p class="rv" data-i18n="galLead">فلل مشطّبة، حدادة ومظلات، أبواب، أرضيات مطبوعة، نجارة ومطاعم — اختر القسم واضغط على أي صورة لتكبيرها.</p>
+    </div>
+    <div class="gtabs rv" id="gtabs" role="tablist" aria-label="أقسام المعرض">
+      <button type="button" class="on" data-f="all" data-i18n="gAll">الكل</button>
+    </div>
+    <div class="ggrid" id="ggrid"></div>
+  </div>
+</section>
+
+<!-- Lightbox -->
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="عرض الصورة">
+  <button type="button" class="lb__btn lb__x" id="lbX" aria-label="إغلاق">✕</button>
+  <button type="button" class="lb__btn lb__prev" id="lbPrev" aria-label="السابق">‹</button>
+  <figure class="lb__fig"><img id="lbImg" alt=""><video id="lbVid" controls playsinline loop muted></video><figcaption id="lbCap"></figcaption></figure>
+  <button type="button" class="lb__btn lb__next" id="lbNext" aria-label="التالي">›</button>
+</div>
+
+<!-- ============ TRACK RECORD ============ -->
+<section class="light section" id="record" aria-labelledby="recTitle">
+  <div class="wrap">
+    <div class="head">
+      <div><span class="eyebrow rv" data-i18n="recEyebrow">سجل الأعمال</span><h2 id="recTitle" class="rv" data-i18n="recTitle">من الحفر إلى الاستوديو التلفزيوني.</h2></div>
+      <p class="rv" data-i18n="recLead">مختارات من المشاريع الواردة في ملف المؤسسة — تنوّع يعكس قدرة على التعامل مع أي نطاق عمل.</p>
+    </div>
+    <ul class="record" id="recordList"></ul>
+    <div class="record-more rv"><span data-i18n="recNote">القائمة تُحدَّث من ملف المؤسسة الرسمي.</span><a href="#contact" class="btn btn--dark"><span data-i18n="recCta">اطلب ملف الأعمال الكامل</span></a></div>
+  </div>
+</section>
+
+<!-- ============ WHY US ============ -->
+<section class="light section" style="padding-top:0" aria-labelledby="whyTitle">
+  <div class="wrap values">
+    <div class="values__sticky">
+      <span class="eyebrow" data-i18n="whyEyebrow">لماذا روابي؟</span>
+      <h2 id="whyTitle" data-i18n="whyTitle">نبني اليوم لنحمي غداً.</h2>
+      <div class="values__img" aria-hidden="true">
+        <img src="img/front.webp" alt="" class="on" loading="lazy"><img src="img/glass.webp" alt="" loading="lazy"><img src="img/mashrabiya.webp" alt="" loading="lazy"><img src="img/dining.webp" alt="" loading="lazy">
+      </div>
+    </div>
+    <ol class="vlist" id="vlist">
+      <li class="on"><span class="n">01</span><h3 data-i18n="v1">التزام تام بالمواصفات</h3><p data-i18n="v1d">ننفّذ ما في المخطط وكراسة الشروط حرفياً، ونوثّق كل مرحلة بالصور قبل الانتقال لما بعدها.</p></li>
+      <li><span class="n">02</span><h3 data-i18n="v2">ننطلق من احتياج العميل</h3><p data-i18n="v2d">سواء كان مالك فيلا أو جهة حكومية، نفهم الاستخدام الفعلي للمبنى قبل أن نقترح المواد والحلول.</p></li>
+      <li><span class="n">03</span><h3 data-i18n="v3">التفاصيل هي التوقيع</h3><p data-i18n="v3d">زاوية الحجر، خط الإضاءة، مفصل الباب — نحن نُعرَف بما يلاحظه الزائر دون أن يعرف لماذا.</p></li>
+      <li><span class="n">04</span><h3 data-i18n="v4">فريق عمل متكامل</h3><p data-i18n="v4d">إنشاء، حدادة، ألمنيوم، نجارة وتشطيب تحت إدارة واحدة — جدول زمني أوضح ونقطة تواصل واحدة.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ CREDENTIALS ============ -->
+<section class="creds section" id="credentials" aria-labelledby="credTitle">
+  <div class="wrap">
+    <div class="head">
+      <div><span class="eyebrow rv" data-i18n="crEyebrow">الجودة والاعتماد</span><h2 id="credTitle" class="rv" data-i18n="crTitle">جاهزون للمنافسات الحكومية.</h2></div>
+      <p class="rv" style="color:#4A463F" data-i18n="crLead">وثائقنا النظامية مكتملة وسارية، ومتاحة عند الطلب للجهات والعملاء.</p>
+    </div>
+    <div class="cgrid">
+      <div class="cred feat rv"><svg viewBox="0 0 24 24"><path d="M12 2l7 4v6c0 5-3 8-7 10-4-2-7-5-7-10V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg><div><h3 data-i18n="c1">عضوية الهيئة السعودية للمقاولين</h3><small data-i18n="c1s">سارية حتى أغسطس 2028</small></div></div>
+      <div class="cred rv"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="1"/><path d="M8 8h8M8 12h8M8 16h5"/></svg><div><h3 data-i18n="c2">السجل التجاري</h3><small class="mono">4031265253</small></div></div>
+      <div class="cred rv"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V9l7-5 7 5v12M9 21v-6h6v6"/></svg><div><h3 data-i18n="c3">الغرفة التجارية</h3><small data-i18n="c3s">عضوية سارية</small></div></div>
+      <div class="cred rv"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12h8M12 8v8"/></svg><div><h3 data-i18n="c4">شهادة الزكاة</h3><small data-i18n="c4s">هيئة الزكاة والضريبة والجمارك</small></div></div>
+      <div class="cred rv"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/><path d="M8 9h8M8 13h8M8 17h4"/></svg><div><h3 data-i18n="c5">التسجيل الضريبي</h3><small data-i18n="c5s">ضريبة القيمة المضافة</small></div></div>
+      <div class="cred rv"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.4"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M15 20c0-2.5 1.2-4.6 3-5.4 1.8.8 3 2.9 3 5.4"/></svg><div><h3 data-i18n="c6">شهادة التوطين (السعودة)</h3><small data-i18n="c6s">وزارة الموارد البشرية</small></div></div>
+      <div class="cred rv"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9"/><path d="M12 7v5l3 2M17 3h4v4"/></svg><div><h3 data-i18n="c7">التأمينات الاجتماعية</h3><small data-i18n="c7s">شهادة التزام</small></div></div>
+    </div>
+    <div class="partners">
+      <span class="eyebrow" data-i18n="partners">شركاء النجاح</span>
+      <div class="plogos" id="plogos" aria-label="جهات نفّذنا لها أعمالاً"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA ============ -->
+<section class="cta section" id="contact" aria-labelledby="ctaTitle">
+  <div class="cta__bg" aria-hidden="true"><img src="img/top.webp" alt="" loading="lazy" data-speed="0.15"></div>
+  <div class="wrap">
+    <span class="eyebrow rv" style="color:rgba(255,255,255,.75)" data-i18n="ctaEyebrow">لنبدأ</span>
+    <h2 id="ctaTitle" class="rv" style="margin-top:1.25rem" data-i18n="ctaTitle">عندك أرض ومخطط؟ الباقي علينا.</h2>
+    <div class="cta__row rv">
+      <p data-i18n="ctaP">أرسل لنا المخطط أو وصف المشروع، ونعود إليك بزيارة موقع وعرض سعر مفصّل.</p>
+      <div class="hero__ctas">
+        <a data-wa="hello" href="https://wa.me/966507965206?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%B9%D8%B1%D8%B6%20%D8%B3%D8%B9%D8%B1" class="btn btn--blue magnetic" target="_blank" rel="noopener"><span data-i18n="quote">اطلب عرض سعر</span><svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
+        <a data-mail href="mailto:hjmakki208@gmail.com" class="btn btn--ghost magnetic">hjmakki208@gmail.com</a>
+      </div>
+    </div>
+
+    <form class="qform rv" id="qform" novalidate>
+      <h3 data-i18n="qTitle">اطلب عرض سعر خلال دقيقة</h3>
+      <div class="qgrid">
+        <label><span data-i18n="qName">الاسم *</span><input id="qName" name="name" autocomplete="name" required></label>
+        <label><span data-i18n="qPhone">رقم الجوال *</span><input id="qPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required dir="ltr"></label>
+        <label><span data-i18n="qType">نوع المشروع *</span><select id="qType" name="type" required>
+          <option value="" data-i18n="qT0">اختر…</option>
+          <option value="struct" data-i18n="qT1">إنشاء مبنى (عظم أو تسليم مفتاح)</option>
+          <option value="living" data-i18n="qT2">تشطيبات داخلية</option>
+          <option value="shati" data-i18n="qT3">واجهات حجر / كلادينج وإضاءة</option>
+          <option value="glass" data-i18n="qT4">ألمنيوم وزجاج سكوريت</option>
+          <option value="steel" data-i18n="qT5">حدادة، مظلات وسواتر</option>
+          <option value="mashrabiya" data-i18n="qT6">نجارة ومشربيات</option>
+          <option value="other" data-i18n="qT7">ترميم / صيانة / أخرى</option>
+        </select></label>
+        <label><span data-i18n="qCity">المدينة والحي</span><input id="qCity" name="city"></label>
+        <label><span data-i18n="qArea">المساحة التقريبية (م²)</span><input id="qArea" name="area" inputmode="numeric" dir="ltr"></label>
+        <label class="wide"><span data-i18n="qDesc">وصف مختصر للمطلوب</span><textarea id="qDesc" name="desc" rows="3"></textarea></label>
+      </div>
+      <div class="qfoot">
+        <a id="qSend" class="btn btn--blue magnetic" data-wa href="https://wa.me/966507965206" target="_blank" rel="noopener"><span data-i18n="qSend">أرسل الطلب عبر واتساب</span><svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
+        <p id="qNote" data-i18n="qNote">يفتح واتساب برسالة جاهزة بطلبك — أرفق المخطط أو صور الموقع في نفس المحادثة.</p>
+      </div>
+    </form>
+  </div>
+</section>
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <a href="#top" class="brand"><img src="img/logo-white.png" alt="" width="34" height="41"><span><b data-i18n="brand">روابي الإنشاءات</b><small data-i18n="brandSub">للمقاولات العامة</small></span></a>
+        <p data-i18n="fAbout">مقاولات عامة، إنشاء وتشطيب، ترميم وصيانة — جدة ومكة المكرمة وكافة مناطق المملكة.</p>
+      </div>
+      <div><h4 data-i18n="fContact">تواصل</h4><ul id="fContact"></ul></div>
+      <div><h4 data-i18n="fSocial">تابعنا</h4><ul id="fSocial"></ul></div>
+      <div><h4 data-i18n="fLinks">الموقع</h4><ul>
+        <li><a class="ul" href="#about" data-i18n="nAbout">من نحن</a></li><li><a class="ul" href="#services" data-i18n="nServices">خدماتنا</a></li><li><a class="ul" href="#projects" data-i18n="nProjects">المشاريع</a></li><li><a class="ul" href="#credentials" data-i18n="nQuality">الجودة والاعتماد</a></li>
+      </ul></div>
+    </div>
+    <div class="bigname" aria-hidden="true">RAWABI</div>
+    <div class="fbottom"><span data-i18n="copy">© 2026 مؤسسة روابي الإنشاءات للمقاولات العامة</span><span><span data-i18n="crLabel">س.ت</span> <span class="mono" id="crNum">4031265253</span></span></div>
+    <div class="fcredit" id="fCredit"></div>
+  </div>
+</footer>
+
+<a class="wa" data-wa href="https://wa.me/966507965206" target="_blank" rel="noopener" aria-label="تواصل عبر واتساب" data-i18n-aria="waCta"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2s.2-1.1.2-1.2-.2-.2-.4-.3z"/></svg></a>
+
+<script src="site-data.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+(function(){
+"use strict";
+const body=document.body; body.classList.remove('no-js');
+const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const finePointer=window.matchMedia('(hover:hover) and (pointer:fine)').matches;
+const lowEnd=(navigator.hardwareConcurrency||8)<=4 || (navigator.deviceMemory||8)<=4;
+if(reduced) body.classList.add('reduced');
+const hasGSAP=typeof window.gsap!=='undefined' && typeof window.ScrollTrigger!=='undefined';
+if(!hasGSAP) body.classList.add('reduced');
+
+/* ---------- CONTENT: i18n dictionary ---------- */
+const T={
+ar:{skip:"تخطَّ إلى المحتوى",brand:"روابي الإنشاءات",brandSub:"للمقاولات العامة",nAbout:"من نحن",nServices:"خدماتنا",nProjects:"المشاريع",nQuality:"الجودة والاعتماد",nContact:"تواصل معنا",qTitle:"اطلب عرض سعر خلال دقيقة",qName:"الاسم *",qPhone:"رقم الجوال *",qType:"نوع المشروع *",qT0:"اختر…",qT1:"إنشاء مبنى (عظم أو تسليم مفتاح)",qT2:"تشطيبات داخلية",qT3:"واجهات حجر / كلادينج وإضاءة",qT4:"ألمنيوم وزجاج سكوريت",qT5:"حدادة، مظلات وسواتر",qT6:"نجارة ومشربيات",qT7:"ترميم / صيانة / أخرى",qCity:"المدينة والحي",qArea:"المساحة التقريبية (م²)",qDesc:"وصف مختصر للمطلوب",qSend:"أرسل الطلب عبر واتساب",qNote:"يفتح واتساب برسالة جاهزة بطلبك — أرفق المخطط أو صور الموقع في نفس المحادثة.",qErr:"أكمل الحقول المطلوبة: الاسم، رقم جوال صحيح، ونوع المشروع.",nGallery:"معرض الأعمال",metaExp:"خبرة",metaExpV:"أكثر من 20 عاماً",profEyebrow:"بروفايل المؤسسة",profTitle:"روابي وأقسامها في لمحة.",profLead:"الملف الأساسي للمؤسسة وملفات أقسامها المتخصصة — اضغط على أي ملف لعرضه كاملاً.",pf1:"البروفايل الأساسي للمؤسسة",pf2:"قطاع الألمنيوم والزجاج السكوريت",pf3:"أعمال الحدادة المتكاملة",pf4:"أعمال الكلادينج للواجهات",galEyebrow:"معرض الأعمال",galTitle:"من موقع العمل، مباشرة.",galLead:"فلل مشطّبة، حدادة ومظلات، أبواب، أرضيات مطبوعة، نجارة ومطاعم — اختر القسم واضغط على أي صورة لتكبيرها.",gAll:"الكل",gVilla:"فلل وتشطيبات",gBld:"مباني ومشاريع عامة",gSteel:"حدادة ومظلات",gDoors:"أبواب",gFloors:"أرضيات مطبوعة",gWood:"نجارة وخزائن",gCafe:"مطاعم وكافيهات",quote:"اطلب عرض سعر",waCta:"تواصل عبر واتساب",
+heroEyebrow:"مقاولات عامة · جدة ومكة المكرمة",metaSca:"عضو",metaScaV:"الهيئة السعودية للمقاولين",metaCr:"سجل تجاري",
+heroTitle:[["نبني","اليوم"],["لنحمي","<span class='accent'>غداً.</span>"]],
+heroLead:"من الحفر والخرسانة إلى آخر لمسة تشطيب — ننفّذ المباني السكنية والتجارية والحكومية بفريق واحد، ومواصفات لا تقبل الاجتهاد، والتزام بالمواعيد.",
+heroAlt:"واجهة فيلا البساتين ليلاً بإضاءة معمارية دافئة — من أعمال روابي الإنشاءات",
+ctaProjects:"استكشف مشاريعنا",ctaTalk:"ناقش مشروعك",scroll:"مرّر للأسفل",
+scrollBuild:"مرّر لتشاهد البناء",hudLabel:"فيلا البساتين · جدة",bw1:"نؤسِّس",bw2:"نشيِّد",bw3:"نكسو",bw4:"نُضيء",bd1:"حفر وإحلال تربة، وقواعد خرسانية محسوبة قبل أي شيء آخر.",bd2:"أعمدة وأسقف وهيكل خرساني ينفَّذ كما في المخطط حرفياً.",bd3:"حجر ترافرتين، خشب، ألمنيوم وزجاج — الواجهة تأخذ شكلها.",bd4:"إضاءة معمارية دافئة وتسليم مكتمل التفاصيل.",outEyebrow:"فيلا البساتين · جدة — مكتمل",outTitle:"من أرض فاضية<br>إلى بيت يضيء الحي.",outCta:"ابدأ مشروعك معنا",
+bpEyebrow:"منهجيتنا",bpTitle:"من المخطط<br>إلى الضوء.",bp1t:"المخطط",bp1d:"قراءة دقيقة للمخططات والمواصفات قبل أن يتحرك أي معدّ.",bp2t:"الهيكل",bp2d:"حفر وإحلال تربة، قواعد خرسانية وهياكل حديدية وفق اشتراطات المشروع.",bp3t:"الواقع",bp3d:"واجهات حجر، ألمنيوم وزجاج، نجارة وإضاءة — تسليم مكتمل التفاصيل.",
+aboutEyebrow:"من نحن",aboutStatement:"مؤسسة سعودية تبني <span class='muted'>المساكن والمدارس والمباني الحكومية والتجارية —</span> وتُسلِّمها كما رُسمت.",aboutAlt:"مدخل فيلا البساتين من الأعلى: حجر ترافرتين وخشب وزجاج",
+aboutP:"بخبرة تتجاوز 20 عاماً، يتركز نشاط روابي الإنشاءات في المقاولات العامة: إنشاء المباني السكنية والحكومية والمجمعات التجارية، وترميمها وتشطيبها. نعمل في جدة ومكة المكرمة وفي نطاق مناطق المملكة، ونفّذنا 14 مشروعاً في مكة المكرمة و9 في جدة، إلى جانب أعمال ضمن مشاريع حكومية منها مستشفى قوى الأمن بمكة المكرمة، وأعمال البنية التحتية وتمديد الكابلات والتغذية الكهربائية.",
+s1:"عاماً من الخبرة في المقاولات",s2:"مشروعاً منفّذاً: 14 في مكة المكرمة و9 في جدة",s3:"عضويتنا في الهيئة السعودية للمقاولين سارية حتى",
+svcEyebrow:"خدماتنا",svcTitle:"ست حِرف، فريق واحد، مسؤولية واحدة.",svcLead:"بدلاً من توزيع مشروعك على عدة مقاولين، ننفّذ الهيكل والواجهات والأعمال المعدنية والنجارة والتشطيب ضمن جدول زمني واحد.",
+sv1:"المقاولات العامة والإنشاء",sv1d:"حفر وإحلال وتدعيم أسوار، قواعد خرسانية، أعمال عظم للمباني السكنية والإدارية والتجارية.",sv2:"التشطيبات الداخلية",sv2d:"أسقف وإضاءة مخفية، أرضيات وجدران، دهانات وديكورات — تسليم جاهز للسكن.",sv3:"الواجهات الحجرية والإضاءة",sv3d:"تكسيات الحجر والترافرتين، الكلادينج، وتصميم إضاءة الواجهات واللاندسكيب.",sv4:"الألمنيوم والزجاج السكوريت",sv4d:"قطاعات سرايا وسوبر سرايا واستركشر، كرتن وول، شترات، وواجهات وغرف زجاج سكوريت.",sv5:"الحدادة والسواتر المعدنية",sv5d:"هناجر ومستودعات، سواتر ومظلات سيارات وبرجولات، أسقف ساندوتش بنل وشينكو، وأبواب حديد خارجية.",sv6:"النجارة والمشربيات",sv6d:"مشربيات تراثية، أبواب وتكسيات خشبية، وتفاصيل تُصنع لكل مشروع على حدة.",
+ch1:"الترميم والصيانة",ch2:"العزل المائي والحراري",ch3:"الحدائق واللاندسكيب",ch4:"الهناجر والمستودعات",ch5:"تجهيز الفعاليات",ch6:"البنية التحتية وتمديد الكابلات",ch7:"التغذية الكهربائية (ضغط عالي)",ch8:"إدارة المعارض والمؤتمرات",ch9:"الأرضيات المطبوعة والإيبوكسي",ch10:"المظلات والبرجولات",ch11:"تجهيز المطاعم والكافيهات",ch12:"الكلادينج للواجهات",
+prjEyebrow:"مشاريع مختارة",prjTitle:"أعمال تتحدث عنّا.",prjLead:"فلل سكنية ومبانٍ تجارية في جدة ومكة نفّذناها من الهيكل حتى الإضاءة — كل صورة هنا من موقع العمل، لا من مكتبة صور.",
+stDone:"مكتمل",stLive:"جاري التنفيذ",p1:"فيلا البساتين",p1l:"جدة · حي البساتين",p1t:"سكني — إنشاء وتشطيب متكامل",p1b:"فيلا البساتين — الداخل",p1bt:"تشطيبات، أسقف وإضاءة مخفية",p2:"فيلا الشاطئ",p2l:"جدة · حي الشاطئ",p2t:"واجهات، كلادينج، تشطيبات",p3:"فلل درة العروس",p3l:"جدة · درة العروس",p3t:"سكني — إنشاء وتشطيب",p3b:"فلل درة العروس — الداخل",p3bt:"تشطيبات داخلية وأثاث",p4:"ساتر فيلا الروضة",p4l:"جدة · حي الروضة",p4t:"حدادة — تصنيع وتركيب ساتر معدني",p5:"أبواب الكلادينج",p5t:"فيلا الشاطئ — تفاصيل المدخل",p6:"مبنى المغربي للعيون",p6l:"مكة المكرمة",p6t:"تجاري — إنشاء وواجهات",p7:"مبنى إداري تجاري",p7l:"مكة المكرمة",p7t:"تجاري — هيكل وإنشاء",
+endT:"هذه مجرد بداية الملف.",endP:"حدادة ومظلات، أبواب، أرضيات مطبوعة، نجارة ومطاعم — كلها في معرض الأعمال.",endB:"افتح معرض الأعمال",
+recEyebrow:"سجل الأعمال",recTitle:"من الحفر إلى الاستوديو التلفزيوني.",recLead:"مختارات من المشاريع الواردة في ملف المؤسسة — تنوّع يعكس قدرة على التعامل مع أي نطاق عمل.",recNote:"القائمة تُحدَّث من ملف المؤسسة الرسمي.",recCta:"اطلب ملف الأعمال الكامل",
+whyEyebrow:"لماذا روابي؟",whyTitle:"نبني اليوم لنحمي غداً.",v1:"التزام تام بالمواصفات",v1d:"ننفّذ ما في المخطط وكراسة الشروط حرفياً، ونوثّق كل مرحلة بالصور قبل الانتقال لما بعدها.",v2:"ننطلق من احتياج العميل",v2d:"سواء كان مالك فيلا أو جهة حكومية، نفهم الاستخدام الفعلي للمبنى قبل أن نقترح المواد والحلول.",v3:"التفاصيل هي التوقيع",v3d:"زاوية الحجر، خط الإضاءة، مفصل الباب — نحن نُعرَف بما يلاحظه الزائر دون أن يعرف لماذا.",v4:"فريق عمل متكامل",v4d:"إنشاء، حدادة، ألمنيوم، نجارة وتشطيب تحت إدارة واحدة — جدول زمني أوضح ونقطة تواصل واحدة.",
+crEyebrow:"الجودة والاعتماد",crTitle:"جاهزون للمنافسات الحكومية.",crLead:"وثائقنا النظامية مكتملة وسارية، ومتاحة عند الطلب للجهات والعملاء.",c1:"عضوية الهيئة السعودية للمقاولين",c1s:"سارية حتى أغسطس 2028",c2:"السجل التجاري",c3:"الغرفة التجارية",c3s:"عضوية سارية",c4:"شهادة الزكاة",c4s:"هيئة الزكاة والضريبة والجمارك",c5:"التسجيل الضريبي",c5s:"ضريبة القيمة المضافة",c6:"شهادة التوطين (السعودة)",c6s:"وزارة الموارد البشرية",c7:"التأمينات الاجتماعية",c7s:"شهادة التزام",partners:"جهات نفّذنا لها أعمالاً",logoSlot:"شعار عميل",
+ctaEyebrow:"لنبدأ",ctaTitle:"عندك أرض ومخطط؟ الباقي علينا.",ctaP:"أرسل لنا المخطط أو وصف المشروع، ونعود إليك بزيارة موقع وعرض سعر مفصّل.",
+fAbout:"مقاولات عامة، إنشاء وتشطيب، ترميم وصيانة — جدة ومكة المكرمة وكافة مناطق المملكة.",fContact:"تواصل",fSocial:"تابعنا",fLinks:"الموقع",addr:"جدة — حي الزهراء، شارع حلمي كتبي",copy:"© 2026 مؤسسة روابي الإنشاءات للمقاولات العامة",crLabel:"س.ت",
+record:[["تنفيذ أعمال ضمن مستشفى قوى الأمن","مكة المكرمة","حكومي"],["أعمال بنية تحتية — الغرفة التجارية","","بنية تحتية"],["تمديد كابلات وتغذية كهربائية ضغط عالي","","كهرباء"],["إدارة وتجهيز المعارض والمؤتمرات","","فعاليات"],["مبنى إداري تجاري","حي الهجرة · الطريق الدائري الثالث","تجاري"],["مبنى إداري تجاري","مكة المكرمة","إنشاء"],["مبنى المغربي للعيون","","تجاري"],["مطعمان على الواجهة البحرية — قواعد خرسانية وهيكل حديدي","جدة","إنشاء"],["صالة استديو للقاءات التلفزيونية لمعالي وزير الحج والعمرة","المشاعر المقدسة","تشطيبات"],["صيانة طارئة لمقر النقابة العامة للسيارات","طريق الجموم · مركز التفويج","صيانة"],["تطوير حديقة خاصة بمبنى سكن معالي وزير الحج والعمرة","","لاندسكيب"],["ترميم وتطوير شاليهات الأسطورة","","ترميم"],["إنشاء وتشطيب 4 فلل سكنية","مكة المكرمة","سكني"],["إنشاء فلتين دوبلكس تجارية","","سكني"],["عمارة شقق تمليك","حي النهضة · جدة","سكني"],["عمارة سكنية","مخطط ولي العهد 5","سكني"],["أعمال العزل لعمارة النهضة","حي النهضة","عزل"],["تجهيز مهرجان ماما أفريكا","جدة","فعاليات"]],
+label:["VILLA · AL-BASATEEN — 01 / 03","VILLA · AL-BASATEEN — 02 / 03","VILLA · AL-BASATEEN — 03 / 03"]},
+en:{skip:"Skip to content",brand:"Rawabi Construction",brandSub:"General Contracting",nAbout:"About",nServices:"Services",nProjects:"Projects",nQuality:"Quality & Compliance",nContact:"Contact",qTitle:"Request a quote in a minute",qName:"Name *",qPhone:"Mobile number *",qType:"Project type *",qT0:"Choose…",qT1:"New build (shell or turnkey)",qT2:"Interior finishing",qT3:"Stone façades / cladding & lighting",qT4:"Aluminium & tempered glass",qT5:"Steelwork, shades & screens",qT6:"Joinery & mashrabiya",qT7:"Restoration / maintenance / other",qCity:"City and district",qArea:"Approx. area (m²)",qDesc:"Short description",qSend:"Send via WhatsApp",qNote:"Opens WhatsApp with your request ready — attach drawings or site photos in the same chat.",qErr:"Please complete the required fields: name, a valid mobile number and project type.",nGallery:"Gallery",metaExp:"Experience",metaExpV:"20+ years",profEyebrow:"Company profile",profTitle:"Rawabi and its divisions at a glance.",profLead:"Our main company profile and the profiles of our specialist divisions — tap any to view it in full.",pf1:"Main company profile",pf2:"Aluminium & tempered glass",pf3:"Integrated steelwork",pf4:"Façade cladding",galEyebrow:"Gallery",galTitle:"Straight from site.",galLead:"Finished villas, steelwork and shades, doors, stamped floors, joinery and F&B — pick a category and tap any image to enlarge it.",gAll:"All",gVilla:"Villas & finishing",gBld:"Buildings & public works",gSteel:"Steel & shades",gDoors:"Doors",gFloors:"Stamped floors",gWood:"Joinery",gCafe:"Restaurants & cafés",quote:"Request a quote",waCta:"Chat on WhatsApp",
+heroEyebrow:"General Contracting · Jeddah & Makkah",metaSca:"Member of",metaScaV:"Saudi Contractors Authority",metaCr:"Commercial Reg.",
+heroTitle:[["Built","today,"],["to","<span class='accent'>last.</span>"]],
+heroLead:"From excavation and concrete to the final finishing touch — residential, commercial and government buildings delivered by one team, to exact specification, on schedule.",
+heroAlt:"Al-Basateen Villa at night with warm architectural lighting — a Rawabi project",
+ctaProjects:"Explore our projects",ctaTalk:"Discuss your project",scroll:"Scroll",
+scrollBuild:"Scroll to watch it rise",hudLabel:"VILLA · AL-BASATEEN · JEDDAH",bw1:"Ground.",bw2:"Rise.",bw3:"Clad.",bw4:"Light.",bd1:"Excavation, soil replacement and engineered concrete footings come first.",bd2:"Columns, slabs and a concrete frame built exactly to the drawings.",bd3:"Travertine, timber, aluminium and glass — the façade takes shape.",bd4:"Warm architectural lighting and a handover complete to the last detail.",outEyebrow:"Al-Basateen Villa · Jeddah — Completed",outTitle:"From an empty plot<br>to a house that lights the street.",outCta:"Start your project",
+bpEyebrow:"Our method",bpTitle:"From drawing<br>to light.",bp1t:"The drawing",bp1d:"A close reading of drawings and specifications before any equipment moves.",bp2t:"The structure",bp2d:"Excavation, soil replacement, concrete footings and steel frames to project requirements.",bp3t:"The reality",bp3d:"Stone façades, aluminium and glass, joinery and lighting — handed over complete.",
+aboutEyebrow:"About us",aboutStatement:"A Saudi contractor building <span class='muted'>homes, schools, government and commercial buildings —</span> and delivering them as drawn.",aboutAlt:"Al-Basateen Villa entrance from above: travertine, timber and glass",
+aboutP:"With more than 20 years of experience, Rawabi Construction focuses on general contracting: building, restoring and finishing residential, government and commercial buildings. We work in Jeddah, Makkah and across the Kingdom, have delivered 14 projects in Makkah and 9 in Jeddah, alongside works on government projects including the Security Forces Hospital in Makkah, plus infrastructure, cable laying and power-feed works.",
+s1:"years of contracting experience",s2:"projects delivered: 14 in Makkah and 9 in Jeddah",s3:"Saudi Contractors Authority membership valid until",
+svcEyebrow:"Services",svcTitle:"Six trades. One team. One point of accountability.",svcLead:"Instead of splitting your project across contractors, we deliver structure, façades, metalwork, joinery and finishing on a single schedule.",
+sv1:"General contracting & construction",sv1d:"Excavation, soil replacement, shoring, concrete footings and shell works for residential, office and commercial buildings.",sv2:"Interior finishing",sv2d:"Ceilings and concealed lighting, floors and walls, paint and décor — handed over ready to live in.",sv3:"Stone façades & lighting",sv3d:"Stone and travertine cladding, composite cladding, and façade and landscape lighting.",sv4:"Aluminium & tempered glass",sv4d:"Saraya, Super Saraya and Structure profiles, curtain walls, shutters, and tempered-glass façades and rooms.",sv5:"Steelwork & metal screens",sv5d:"Hangars and warehouses, screens, car shades and pergolas, sandwich-panel and corrugated roofs, and steel gates.",sv6:"Joinery & mashrabiya",sv6d:"Traditional mashrabiya, timber doors and cladding, details made for each project.",
+ch1:"Restoration & maintenance",ch2:"Waterproofing & insulation",ch3:"Gardens & landscape",ch4:"Hangars & warehouses",ch5:"Event build-outs",ch6:"Infrastructure & cable laying",ch7:"High-voltage power feeds",ch8:"Exhibitions & conferences management",ch9:"Stamped concrete & epoxy floors",ch10:"Shades & pergolas",ch11:"Restaurant & café fit-outs",ch12:"Façade cladding",
+prjEyebrow:"Selected projects",prjTitle:"Work that speaks for us.",prjLead:"Villas in Jeddah delivered from structure to lighting — every image here is from site, not a stock library.",
+stDone:"Completed",stLive:"In progress",p1:"Al-Basateen Villa",p1l:"Jeddah · Al-Basateen",p1t:"Residential — full build & finish",p1b:"Al-Basateen Villa — interior",p1bt:"Finishing, ceilings & concealed lighting",p2:"Al-Shati Villa",p2l:"Jeddah · Al-Shati",p2t:"Façades, cladding, finishing",p3:"Durrat Al-Arous Villas",p3l:"Jeddah · Durrat Al-Arous",p3t:"Residential — build & finish",p3b:"Durrat Al-Arous — interior",p3bt:"Interior finishing & furnishing",p4:"Al-Rawdah Villa Screen",p4l:"Jeddah · Al-Rawdah",p4t:"Steelwork — fabricated metal screen",p5:"Cladding doors",p5t:"Al-Shati Villa — entrance details",p6:"Al-Maghribi Eye building",p6l:"Makkah",p6t:"Commercial — build & façades",p7:"Office & commercial building",p7l:"Makkah",p7t:"Commercial — structure & build",
+endT:"This is just the start of the portfolio.",endP:"Steelwork and shades, doors, stamped floors, joinery and F&B — all in the gallery.",endB:"Open the gallery",
+recEyebrow:"Track record",recTitle:"From excavation to a TV studio.",recLead:"A selection from the company profile — a range that reflects our ability to take on any scope.",recNote:"This list is updated from the official company profile.",recCta:"Request the full portfolio",
+whyEyebrow:"Why Rawabi?",whyTitle:"Built today, to protect tomorrow.",v1:"Strict adherence to specification",v1d:"We build exactly to drawings and tender documents, and photograph every stage before moving on.",v2:"We start from the client's need",v2d:"Villa owner or government entity, we understand how the building will be used before proposing materials.",v3:"Details are the signature",v3d:"The stone corner, the light line, the door hinge — we're known for what visitors notice without knowing why.",v4:"One integrated team",v4d:"Construction, steel, aluminium, joinery and finishing under one management — a clearer schedule and one contact.",
+crEyebrow:"Quality & compliance",crTitle:"Ready for government tenders.",crLead:"Our statutory documents are complete, current and available on request.",c1:"Saudi Contractors Authority membership",c1s:"Valid until August 2028",c2:"Commercial Registration",c3:"Chamber of Commerce",c3s:"Active membership",c4:"Zakat certificate",c4s:"Zakat, Tax and Customs Authority",c5:"VAT registration",c5s:"Value added tax",c6:"Saudization certificate",c6s:"Ministry of Human Resources",c7:"Social insurance (GOSI)",c7s:"Compliance certificate",partners:"Organisations we have worked for",logoSlot:"Client logo",
+ctaEyebrow:"Let's begin",ctaTitle:"Have a plot and a plan? Leave the rest to us.",ctaP:"Send us your drawings or a project brief and we'll come back with a site visit and a detailed quote.",
+fAbout:"General contracting, construction and finishing, restoration and maintenance — Jeddah, Makkah and across the Kingdom.",fContact:"Contact",fSocial:"Follow",fLinks:"Site",addr:"Jeddah — Al-Zahraa, Helmi Kutbi St.",copy:"© 2026 Rawabi Construction General Contracting Est.",crLabel:"CR",
+record:[["Works at the Security Forces Hospital","Makkah","Government"],["Infrastructure works — Chamber of Commerce","","Infrastructure"],["Cable laying & high-voltage power feeds","","Electrical"],["Exhibitions & conferences management","","Events"],["Office & commercial building","Al-Hijrah · Third Ring Road","Commercial"],["Office & commercial building","Makkah","Construction"],["Al-Maghribi Eye building","","Commercial"],["Two waterfront restaurants — concrete footings & steel frame","Jeddah","Construction"],["TV interview studio hall for the Minister of Hajj & Umrah","Holy Sites","Finishing"],["Emergency maintenance, General Car Syndicate HQ","Al-Jumum Road · Tafweej Center","Maintenance"],["Private garden for the Minister of Hajj & Umrah's residence","","Landscape"],["Restoration of Al-Ostoura chalets","","Restoration"],["Build & finish of 4 residential villas","Makkah","Residential"],["Two commercial duplex villas","","Residential"],["Owner-apartment building","Al-Nahda · Jeddah","Residential"],["Residential building","Wali Al-Ahd Plan 5","Residential"],["Insulation works, Al-Nahda building","Al-Nahda","Insulation"],["Mama Africa festival build-out","Jeddah","Events"]],
+label:["VILLA · AL-BASATEEN — 01 / 03","VILLA · AL-BASATEEN — 02 / 03","VILLA · AL-BASATEEN — 03 / 03"]}
+};
+let lang='ar';
+try{const s=localStorage.getItem('rawabi-lang'); if(s==='en'||s==='ar') lang=s;}catch(e){}
+
+
+/* =========================================================
+   بناء أجزاء الموقع من ملف site-data.js
+   (متعدلش هنا — عدّل في site-data.js)
+   ========================================================= */
+(function renderSite(){
+  const S=SITE, E=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const put=(k,v)=>{T.ar[k]=E(v&&v.ar); T.en[k]=E(v&&v.en);};
+  const arrow='<span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span>';
+  /* الخدمات */
+  T.ar.svcTitle=E(S.servicesTitle.ar); T.en.svcTitle=E(S.servicesTitle.en);
+  document.getElementById('svcList').innerHTML=S.services.map((v,i)=>{
+    put('sv_t'+i,v.title); put('sv_d'+i,v.desc);
+    return '<li><a href="#contact" data-img="s'+i+'"><span class="num">'+String(i+1).padStart(2,'0')+'</span><h3 data-i18n="sv_t'+i+'"></h3><div class="thumb"><img src="'+E(v.images[0])+'" alt="" loading="lazy"></div><p data-i18n="sv_d'+i+'"></p>'+arrow+'</a></li>';
+  }).join('');
+  document.getElementById('svcMore').innerHTML=(S.moreServices||[]).map((c,i)=>{put('sv_c'+i,c); return '<span class="chip" data-i18n="sv_c'+i+'"></span>';}).join('');
+  /* المشاريع */
+  const track=document.getElementById('track'), end=track.querySelector('.pcard--end');
+  S.projects.forEach((p,i)=>{
+    put('pj_n'+i,p.name); put('pj_l'+i,p.place); put('pj_t'+i,p.type);
+    const a=document.createElement('article'); a.className='pcard'+(p.tall?' tall':'');
+    a.innerHTML='<div class="pcard__img">'+(p.done?'<span class="pcard__status" data-i18n="stDone">مكتمل</span>':'')+'<img src="'+E(p.img)+'" alt="'+E(p.name.ar)+'" data-i18n-alt="pj_n'+i+'" loading="lazy"></div>'
+      +'<div class="pcard__info"><div><h3 data-i18n="pj_n'+i+'"></h3><dl>'+(p.place&&p.place.ar?'<dd data-i18n="pj_l'+i+'"></dd>':'')+(p.type&&p.type.ar?'<dd data-i18n="pj_t'+i+'"></dd>':'')+'</dl></div><span class="idx">'+String(i+1).padStart(2,'0')+'</span></div>';
+    track.insertBefore(a,end);
+  });
+  /* أقسام المعرض */
+  const tabs=document.getElementById('gtabs');
+  S.galleryTabs.forEach(t=>{put('gt_'+t.key,t.tab); const b=document.createElement('button'); b.type='button'; b.dataset.f=t.key; b.dataset.i18n='gt_'+t.key; tabs.appendChild(b);});
+  /* الأرقام */
+  const st=S.stats, tot=st.projectsMakkah+st.projectsJeddah;
+  const sy=document.getElementById('stYears'); sy.dataset.to=st.years; sy.textContent=st.years;
+  const stt=document.getElementById('stTotal'); stt.dataset.to=tot; stt.textContent=tot;
+  document.getElementById('stMember').textContent=st.membershipUntil;
+  T.ar.s2='مشروعاً منفّذاً: '+st.projectsMakkah+' في مكة المكرمة و'+st.projectsJeddah+' في جدة';
+  T.en.s2='projects delivered: '+st.projectsMakkah+' in Makkah and '+st.projectsJeddah+' in Jeddah';
+  /* سجل الأعمال */
+  T.ar.record=S.record.map(r=>r.ar.map(E)); T.en.record=S.record.map(r=>r.en.map(E));
+  /* التواصل */
+  T.ar.addr=E(S.address.ar); T.en.addr=E(S.address.en);
+  const tel=n=>'tel:'+String(n).replace(/[^\d+]/g,'');
+  document.getElementById('fContact').innerHTML=
+    (S.whatsapp?'<li><a class="ul ltr" data-wa href="#" target="_blank" rel="noopener">'+E(S.whatsappShown)+'</a></li>':'')
+   +(S.phone2?'<li><a class="ul ltr" href="'+tel(S.phone2)+'">'+E(S.phone2Shown||S.phone2)+'</a></li>':'')
+   +(S.email?'<li><a class="ul ltr" data-mail href="#">'+E(S.email)+'</a></li>':'')
+   +(S.address.ar?'<li><a class="ul" href="'+E(S.mapLink||'#')+'" target="_blank" rel="noopener" data-i18n="addr"></a></li>':'');
+  document.getElementById('fSocial').innerHTML=S.social.filter(x=>x.url).map(x=>'<li><a class="ul ltr" href="'+E(x.url)+'" target="_blank" rel="noopener">'+E(x.name)+(x.handle?' · '+E(x.handle):'')+'</a></li>').join('');
+  document.getElementById('crNum').textContent=S.cr;
+  /* سطر صُنع بواسطة */
+  const cr=S.credit, fc=document.getElementById('fCredit');
+  if(cr&&cr.name&&cr.name.ar){
+    put('crd_n',cr.name); T.ar.crd_by='صُنع بواسطة'; T.en.crd_by='Made by';
+    fc.innerHTML='<span><span data-i18n="crd_by"></span> <span data-i18n="crd_n"></span></span>'
+      +(cr.whatsapp?'<a class="ltr" dir="ltr" href="https://wa.me/'+E(cr.whatsapp)+'" target="_blank" rel="noopener">'+E(cr.phoneShown||cr.whatsapp)+'</a>':'')
+      +(cr.email?'<a class="ltr" dir="ltr" href="mailto:'+E(cr.email)+'">'+E(cr.email)+'</a>':'');
+  } else fc.remove();
+  const hello=encodeURIComponent('السلام عليكم، أرغب في عرض سعر');
+  document.querySelectorAll('[data-wa]').forEach(a=>{a.href='https://wa.me/'+S.whatsapp+(a.dataset.wa==='hello'?'?text='+hello:'');});
+  document.querySelectorAll('[data-mail]').forEach(a=>{a.href='mailto:'+S.email; if(a.classList.contains('btn')) a.textContent=S.email;});
+})();
+function buildHero(){
+  const h=document.getElementById('heroTitle');
+  h.innerHTML=T[lang].heroTitle.map(l=>'<span class="line">'+l.map(w=>'<span class="w">'+w+'</span>').join(' ')+'</span>').join('');
+}
+function buildRecord(){
+  const ul=document.getElementById('recordList');
+  ul.innerHTML=T[lang].record.map((r,i)=>'<li><span class="n">'+String(i+1).padStart(2,'0')+'</span><b>'+r[0]+'</b><span>'+(r[1]||'—')+'</span><span class="tag">'+r[2]+'</span></li>').join('');
+}
+function applyLang(){
+  const d=T[lang], html=document.documentElement;
+  html.lang=lang; html.dir=lang==='ar'?'rtl':'ltr';
+  document.title=lang==='ar'?'روابي الإنشاءات للمقاولات العامة':'Rawabi Construction — General Contracting';
+  document.querySelectorAll('[data-i18n]').forEach(el=>{const k=el.dataset.i18n; if(d[k]!==undefined) el.innerHTML=d[k];});
+  document.querySelectorAll('[data-i18n-alt]').forEach(el=>{const k=el.dataset.i18nAlt; if(d[k]) el.alt=d[k];});
+  document.querySelectorAll('[data-i18n-aria]').forEach(el=>{const k=el.dataset.i18nAria; if(d[k]) el.setAttribute('aria-label',d[k]);});
+  const b=document.getElementById('langBtn'); b.textContent=lang==='ar'?'EN':'ع'; b.setAttribute('aria-label',lang==='ar'?'Switch to English':'التبديل إلى العربية');
+  buildHero(); buildRecord(); buildGallery(); buildPartners(); if(typeof qUpdate==="function") qUpdate();
+}
+/* ---------- شركاء النجاح ----------
+   لإضافة شعار: ضع ملف الشعار في img/partners/ واكتب اسمه في logo (مثلاً 'img/partners/hajj.svg').
+   بدون شعار يظهر اسم الجهة فقط. */
+const PARTNERS=SITE.partners; // التعديل في site-data.js
+function buildPartners(){
+  document.getElementById('plogos').innerHTML=PARTNERS.map(p=>{
+    const n=esc(lang==='ar'?p.ar:p.en), sub=esc(lang==='ar'?p.arS:p.enS);
+    return '<div>'+(p.logo?'<img src="'+esc(p.logo)+'" alt="'+n+'" loading="lazy">':'')+'<b>'+n+'</b><small>'+sub+'</small></div>';
+  }).join('');
+}
+
+/* ---------- QUOTE FORM → WhatsApp ---------- */
+const QUOTE_WA=SITE.whatsapp; // رقم الواتساب من site-data.js
+const qf=document.getElementById('qform'), qSend=document.getElementById('qSend'), qNote=document.getElementById('qNote');
+const qv=id=>document.getElementById(id).value.trim();
+function qMsg(){
+  const t=document.getElementById('qType'), typ=t.value?t.options[t.selectedIndex].text:'';
+  const ar=lang==='ar', L=ar?['السلام عليكم، أرغب في عرض سعر من روابي الإنشاءات','الاسم','الجوال','نوع المشروع','الموقع','المساحة','التفاصيل','م²']:['Hello, I would like a quote from Rawabi Construction','Name','Phone','Project type','Location','Area','Details','m²'];
+  const lines=[L[0],'',L[1]+': '+qv('qName'),L[2]+': '+qv('qPhone'),L[3]+': '+typ];
+  if(qv('qCity')) lines.push(L[4]+': '+qv('qCity'));
+  if(qv('qArea')) lines.push(L[5]+': '+qv('qArea')+' '+L[7]);
+  if(qv('qDesc')) lines.push(L[6]+': '+qv('qDesc'));
+  return lines.join('\n');
+}
+function qUpdate(){qSend.href='https://wa.me/'+QUOTE_WA+'?text='+encodeURIComponent(qMsg());}
+qf.addEventListener('input',e=>{e.target.classList.remove('bad'); qUpdate();});
+qf.addEventListener('change',qUpdate);
+qf.addEventListener('submit',e=>e.preventDefault());
+qSend.addEventListener('click',e=>{
+  const req=['qName','qPhone','qType'].map(id=>document.getElementById(id)); let ok=true;
+  req.forEach(el=>{const bad=!el.value.trim()||(el.id==='qPhone'&&el.value.replace(/\D/g,'').length<9); el.classList.toggle('bad',bad); if(bad) ok=false;});
+  if(!ok){e.preventDefault(); qNote.classList.add('err'); qNote.textContent=T[lang].qErr; req.find(el=>el.classList.contains('bad')).focus(); return;}
+  qNote.classList.remove('err'); qNote.textContent=T[lang].qNote; qUpdate();
+});
+/* service links pre-pick the project type */
+document.querySelectorAll('#svcList a').forEach(a=>a.addEventListener('click',()=>{const t=document.getElementById('qType'); if([...t.options].some(o=>o.value===a.dataset.img)){t.value=a.dataset.img; qUpdate();}}));
+
+/* ---------- صور الخدمات ----------
+   الصور اللي بتتقلب لما الماوس يقف على كل خدمة (وعلى الموبايل بتتقلب لوحدها).
+   لإضافة صورة: ضع مسارها في القائمة الخاصة بالخدمة. */
+const SVC_IMAGES={}; SITE.services.forEach((v,i)=>SVC_IMAGES['s'+i]=v.images);
+const SVC_SPEED=1200; // سرعة تبديل الصور بالمللي ثانية
+/* mobile: thumbs cycle on their own while visible */
+document.querySelectorAll('#svcList a').forEach(a=>{
+  const list=SVC_IMAGES[a.dataset.img], th=a.querySelector('.thumb'); if(!list||!th) return;
+  th.innerHTML=list.map((src,i)=>'<img src="'+src+'" alt="" loading="lazy"'+(i===0?' class="on"':'')+'>').join('');
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window)) return;
+  const ims=[...th.querySelectorAll('img')]; let k=0,t=null;
+  new IntersectionObserver(es=>es.forEach(e=>{
+    if(e.isIntersecting&&!t&&getComputedStyle(th).display!=='none'){t=setInterval(()=>{ims[k].classList.remove('on'); k=(k+1)%ims.length; ims[k].classList.add('on');},SVC_SPEED+400);}
+    else if(!e.isIntersecting&&t){clearInterval(t);t=null;}
+  }),{threshold:.4}).observe(th);
+});
+
+/* ---------- GALLERY + LIGHTBOX ----------
+   لإضافة صورة للمعرض: ضعها في img/g/ وأضف سطراً هنا.
+   f = القسم (villa / steel / doors / floors / wood / cafe)، ar/en = الوصف. */
+const GALLERY=SITE.gallery; // التعديل في site-data.js
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const tagName={}; SITE.galleryTabs.forEach(t=>tagName[t.key]=t.tag);
+const ggrid=document.getElementById('ggrid');
+let gFilter='all';
+function buildGallery(){
+  ggrid.innerHTML=GALLERY.map((g,i)=>{
+    const cap=esc(g[lang]||g.ar), tag='<span class="tag">'+esc(tagName[g.f][lang])+'</span>';
+    const media=g.type==='video'
+      ? '<video src="'+esc(g.src)+'" poster="'+esc(g.poster)+'" muted loop playsinline preload="none" aria-hidden="true"></video>'
+      : '<img src="'+esc(g.src)+'" alt="'+cap+'" loading="lazy">';
+    return '<button type="button" class="gi'+(g.big?' big':'')+'" data-i="'+i+'" data-f="'+g.f+'"'+(gFilter!=='all'&&g.f!==gFilter?' hidden':'')+'><figure style="margin:0">'+media+tag+'<figcaption>'+cap+'</figcaption></figure></button>';
+  }).join('');
+  ggrid.querySelectorAll('video').forEach(v=>{
+    if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){v.play().catch(()=>{});}else v.pause();}),{threshold:.3}); io.observe(v);}
+  });
+}
+document.getElementById('gtabs').addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b) return;
+  gFilter=b.dataset.f;
+  document.querySelectorAll('#gtabs button').forEach(x=>x.classList.toggle('on',x===b));
+  ggrid.querySelectorAll('.gi').forEach(el=>{el.hidden=gFilter!=='all'&&el.dataset.f!==gFilter;});
+  if(window.ScrollTrigger) ScrollTrigger.refresh();
+});
+/* lightbox */
+const lb=document.getElementById('lb'), lbImg=document.getElementById('lbImg'), lbVid=document.getElementById('lbVid'), lbCap=document.getElementById('lbCap');
+let lbList=[], lbI=0, lbLast=null;
+function lbShow(){
+  const it=lbList[lbI];
+  if(it.type==='video'){lbImg.style.display='none'; lbVid.style.display='block'; lbVid.src=it.src; lbVid.play().catch(()=>{});}
+  else{lbVid.pause(); lbVid.removeAttribute('src'); lbVid.style.display='none'; lbImg.style.display='block'; lbImg.src=it.src; lbImg.alt=it.cap;}
+  lbCap.textContent=it.cap;
+  const many=lbList.length>1; document.getElementById('lbPrev').hidden=!many; document.getElementById('lbNext').hidden=!many;
+}
+function lbOpen(list,i,from){lbList=list; lbI=i; lbLast=from; lb.hidden=false; document.documentElement.style.overflow='hidden'; if(window.__lenis) window.__lenis.stop(); lbShow(); document.getElementById('lbX').focus();}
+function lbClose(){lb.hidden=true; lbVid.pause(); document.documentElement.style.overflow=''; if(window.__lenis) window.__lenis.start(); if(lbLast) lbLast.focus();}
+function lbStep(d){lbI=(lbI+d+lbList.length)%lbList.length; lbShow();}
+ggrid.addEventListener('click',e=>{
+  const b=e.target.closest('.gi'); if(!b) return;
+  const vis=[...ggrid.querySelectorAll('.gi:not([hidden])')];
+  const list=vis.map(el=>{const g=GALLERY[+el.dataset.i]; return {src:g.src,type:g.type,cap:g[lang]||g.ar};});
+  lbOpen(list,vis.indexOf(b),b);
+});
+document.getElementById('profRow').addEventListener('click',e=>{
+  const b=e.target.closest('.pf'); if(!b) return;
+  const all=[...document.querySelectorAll('#profRow .pf')];
+  lbOpen(all.map(p=>({src:p.dataset.src,cap:T[lang][p.dataset.cap]})),all.indexOf(b),b);
+});
+document.getElementById('lbX').addEventListener('click',lbClose);
+document.getElementById('lbPrev').addEventListener('click',()=>lbStep(-1));
+document.getElementById('lbNext').addEventListener('click',()=>lbStep(1));
+lb.addEventListener('click',e=>{if(e.target===lb||e.target.classList.contains('lb__fig')) lbClose();});
+document.addEventListener('keydown',e=>{
+  if(lb.hidden) return;
+  if(e.key==='Escape') lbClose();
+  else if(e.key==='ArrowLeft') lbStep(document.documentElement.dir==='rtl'?1:-1);
+  else if(e.key==='ArrowRight') lbStep(document.documentElement.dir==='rtl'?-1:1);
+});
+
+applyLang();
+document.getElementById('langBtn').addEventListener('click',()=>{
+  lang=lang==='ar'?'en':'ar';
+  try{localStorage.setItem('rawabi-lang',lang);}catch(e){}
+  applyLang();
+  if(hasGSAP){ setupScroll(true); }
+});
+
+/* ---------- MOBILE MENU ---------- */
+const burger=document.getElementById('burger');
+burger.addEventListener('click',()=>{const o=body.classList.toggle('menu-open'); burger.setAttribute('aria-expanded',o);});
+document.querySelectorAll('.mobile-menu a').forEach(a=>a.addEventListener('click',()=>{body.classList.remove('menu-open');burger.setAttribute('aria-expanded',false);}));
+
+/* ---------- NAV state ---------- */
+const nav=document.getElementById('nav'); let lastY=0;
+window.addEventListener('scroll',()=>{const y=window.scrollY; nav.classList.toggle('scrolled',y>40); nav.classList.toggle('hide',y>lastY&&y>600&&!body.classList.contains('menu-open')); lastY=y;},{passive:true});
+
+/* ---------- LOADER ---------- */
+const loader=document.querySelector('.loader');
+function endLoader(){loader.classList.add('done'); setTimeout(()=>loader.remove(),1200); introHero();}
+if(reduced||!hasGSAP){loader.remove(); }
+else{ const t0=performance.now(); window.addEventListener('load',()=>setTimeout(endLoader,Math.max(0,1150-(performance.now()-t0))),{once:true}); setTimeout(()=>{if(document.body.contains(loader)&&!loader.classList.contains('done'))endLoader();},3500); }
+
+if(reduced||!hasGSAP){ return; }
+
+/* ===================== MOTION (GSAP) ===================== */
+gsap.registerPlugin(ScrollTrigger);
+/* ---------- HERO VIDEO (اختياري) ----------
+   ضع مسار فيديو البناء هنا، مثلاً 'video/rawabi-build.mp4'، وسيتحرك مع التمرير بدل الرسم.
+   اتركه فارغاً لاستخدام الرسم الهندسي المتحرك. */
+const HERO_VIDEO='video/villa-build-v2.mp4';
+let heroVideo=null, heroFinal=null;
+if(HERO_VIDEO){
+  heroVideo=document.createElement('video');
+  heroVideo.className='b-video'; heroVideo.muted=true; heroVideo.playsInline=true; heroVideo.preload='auto'; heroVideo.setAttribute('aria-hidden','true'); heroVideo.src=HERO_VIDEO;
+  document.querySelector('.build__media').appendChild(heroVideo);
+  heroFinal=document.createElement('img'); heroFinal.className='b-final'; heroFinal.alt=''; heroFinal.src='img/front.webp'; document.querySelector('.build__media').appendChild(heroFinal);
+  heroVideo.addEventListener('loadeddata',()=>{document.querySelector('.build').classList.add('has-video'); heroVideo.play().then(()=>heroVideo.pause()).catch(()=>{});},{once:true});
+  heroVideo.addEventListener('error',()=>{heroVideo.remove(); heroVideo=null; if(heroFinal){heroFinal.remove(); heroFinal=null;}},{once:true});
+}
+let lenis=null;
+if(typeof window.Lenis!=='undefined' && !lowEnd){
+  lenis=new Lenis({lerp:.1,smoothWheel:true}); window.__lenis=lenis;
+  lenis.on('scroll',ScrollTrigger.update);
+  gsap.ticker.add(t=>lenis.raf(t*1000)); gsap.ticker.lagSmoothing(0);
+  document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const id=a.getAttribute('href'); if(id.length>1){const t=document.querySelector(id); if(t){e.preventDefault(); lenis.scrollTo(t,{offset:id==='#top'?0:-20});}}}));
+}
+gsap.set('.hrv',{opacity:0,y:24});
+let introDone=false;
+function introHero(){
+  if(introDone) return; introDone=true;
+  const tl=gsap.timeline({defaults:{ease:'expo.out'}});
+  tl.fromTo('.build__grid',{opacity:0},{opacity:1,duration:2.2},0)
+    .fromTo('#heroTitle .w',{yPercent:115},{yPercent:0,duration:1.3,stagger:.09},.15)
+    .to('.hrv',{opacity:1,y:0,duration:1,stagger:.08},.55);
+}
+
+const isRTL=()=>document.documentElement.dir==='rtl';
+let ctx=null;
+function setupScroll(rebuild){
+  if(ctx) ctx.revert();
+  if(rebuild){ gsap.set('#heroTitle .w',{yPercent:0}); gsap.set('.hrv',{opacity:1,y:0}); }
+  ctx=gsap.context(()=>{
+    const mm=gsap.matchMedia();
+
+    /* generic reveals */
+    gsap.utils.toArray('.rv').forEach(el=>gsap.fromTo(el,{opacity:0,y:28},{opacity:1,y:0,duration:1.1,ease:'expo.out',scrollTrigger:{trigger:el,start:'top 88%',once:true}}));
+    gsap.utils.toArray('.mask').forEach(el=>gsap.fromTo(el,{clipPath:'inset(100% 0% 0% 0%)'},{clipPath:'inset(0% 0% 0% 0%)',duration:1.5,ease:'expo.inOut',scrollTrigger:{trigger:el,start:'top 82%',once:true}}));
+
+    /* parallax */
+    gsap.utils.toArray('[data-speed]').forEach(el=>{const s=parseFloat(el.dataset.speed); gsap.to(el,{yPercent:s*40,ease:'none',scrollTrigger:{trigger:el.closest('section')||el,start:'top top',end:'bottom top',scrub:true}});});
+
+    /* about statement: word-by-word ink */
+    const st=document.querySelector('.about__statement');
+    if(!st.querySelector('.word')){
+      const walk=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment(); c.textContent.split(/(\s+)/).forEach(p=>{if(/^\s+$/.test(p)||!p) f.appendChild(document.createTextNode(p)); else{const s=document.createElement('span'); s.className='word'; s.textContent=p; f.appendChild(s);}}); c.replaceWith(f);} else if(c.nodeType===1) walk(c);});};
+      walk(st);
+    }
+    gsap.fromTo(st.querySelectorAll('.word'),{opacity:.12},{opacity:1,stagger:.05,ease:'none',scrollTrigger:{trigger:st,start:'top 80%',end:'bottom 45%',scrub:true}});
+
+    /* counters */
+    gsap.utils.toArray('.count').forEach(el=>{const to=+el.dataset.to,o={v:0}; gsap.to(o,{v:to,duration:1.6,ease:'power2.out',scrollTrigger:{trigger:el,start:'top 90%',once:true},onUpdate:()=>el.textContent=Math.round(o.v)});});
+
+    /* hero: the villa builds itself as you scroll (Al-Basateen) */
+    const pin=document.querySelector('.build__pin'), outro=document.querySelector('.build__outro');
+    const sc=document.querySelector('.b-svg .sc');
+    if(sc && !sc.getAttribute('d')){let d='';for(let x=190;x<=1170;x+=70)d+='M'+x+' 130V915';for(let y=150;y<=915;y+=95)d+='M190 '+y+'H1170';sc.setAttribute('d',d);}
+    const words=gsap.utils.toArray('.bw'), notes=gsap.utils.toArray('.build__panel li'), bars=gsap.utils.toArray('.build__bar i');
+    gsap.set(pin,{'--stage':'#0B1322'});
+    gsap.set('.build__grid',{opacity:1});
+    gsap.set('.b-svg',{opacity:1});
+    gsap.set('.b-svg .axes, .b-svg .dim, .b-svg .sc',{opacity:0});
+    gsap.set('.b-svg .ln',{strokeDashoffset:1});
+    gsap.set('.b-svg .dig, .b-svg .foot rect',{scaleY:0,transformOrigin:'50% 0%'});
+    gsap.set('.b-svg .cols rect',{scaleY:0,transformOrigin:'50% 100%'});
+    gsap.set('.b-photo',{clipPath:'inset(100% 0% 0% 0%)',filter:'brightness(0.42) saturate(0.25) contrast(1.1)',scale:1.06});
+    gsap.set('.b-glow .gl',{opacity:0});
+    gsap.set(words,{opacity:0,yPercent:35});
+    gsap.set(notes,{opacity:0,y:16});
+    gsap.set(outro,{opacity:0,y:30});
+    gsap.set(bars,{'--p':0});
+    const tl=gsap.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:'.build',start:'top top',end:()=>'+='+(window.innerWidth<901?340:420)+'%',pin:'.build__pin',scrub:.8,anticipatePin:1,invalidateOnRefresh:true,
+      onUpdate:self=>{
+        outro.classList.toggle('live',self.progress>.92);
+        if(heroVideo && heroVideo.duration){const v=gsap.utils.clamp(0,1,(self.progress-.08)/.84); heroVideo.currentTime=v*(heroVideo.duration-.05); if(heroFinal) heroFinal.style.opacity=gsap.utils.clamp(0,1,(v-.9)/.1);}
+      }}});
+    const stage=(i,a,b)=>{ // word + note + progress bar for stage i between a..b
+      tl.to(words[i],{opacity:1,yPercent:0,duration:.45,ease:'power2.out'},a+.1)
+        .to(notes[i],{opacity:1,y:0,duration:.4,ease:'power2.out'},a+.2)
+        .to(bars[i],{'--p':1,duration:b-a},a)
+        .to(words[i],{opacity:0,yPercent:-35,duration:.35,ease:'power2.in'},b-.35)
+        .to(notes[i],{opacity:0,y:-12,duration:.3},b-.3);
+    };
+    tl.to('.build__intro',{opacity:0,y:-60,duration:.9},.4)
+      .to('.build__hud',{opacity:1,duration:.4},.9)
+    /* 01 foundations */
+      .to('.b-svg .axes',{opacity:1,duration:.5},1.2)
+      .to('.b-svg .found .ln',{strokeDashoffset:0,duration:.7},1.3)
+      .to('.b-svg .dig',{scaleY:1,duration:.7},1.7)
+      .to('.b-svg .foot rect',{scaleY:1,duration:.6,stagger:.08},2.0)
+      .to('.b-svg .dim',{opacity:1,duration:.4},2.3)
+    /* 02 structure */
+      .to(pin,{'--stage':'#12151A',duration:.8},3.4)
+      .to('.build__grid',{opacity:.45,duration:.8},3.4)
+      .to('.b-svg .cols rect',{scaleY:1,duration:1,stagger:.07},3.5)
+      .to('.b-svg .slab',{strokeDashoffset:0,duration:.5,stagger:.25},4.0)
+      .to('.b-svg .sc',{opacity:1,duration:.5},4.3)
+      .to('.b-svg .elev .ln',{strokeDashoffset:0,duration:.9,stagger:.05},4.7)
+    /* 03 cladding: the real photo rises from the ground */
+      .to(pin,{'--stage':'#15130F',duration:.8},5.8)
+      .to('.b-photo',{clipPath:'inset(0% 0% 0% 0%)',duration:1.4,ease:'power1.inOut'},5.9)
+      .to('.b-svg',{opacity:.14,duration:1},6.3)
+      .to('.b-svg .sc, .build__grid',{opacity:0,duration:.8},6.3)
+      .to('.b-photo',{filter:'brightness(0.62) saturate(0.6) contrast(1.05)',duration:1},6.5)
+    /* 04 light */
+      .to(pin,{'--stage':'#07080A',duration:.8},7.8)
+      .to('.b-photo',{filter:'brightness(1) saturate(1) contrast(1)',duration:1},7.9)
+      .to('.b-svg',{opacity:0,duration:.6},7.9)
+      .to('.b-glow .gl',{opacity:1,duration:.5,stagger:.15},8.0)
+      .to('.b-photo',{scale:1,duration:2},7.8)
+    /* outro */
+      .to('.build__hud',{opacity:0,duration:.3},9.3)
+      .to(outro,{opacity:1,y:0,duration:.5,ease:'power2.out'},9.4)
+      .to({},{duration:.6},10);
+    stage(0,1.2,3.4); stage(1,3.4,5.8); stage(2,5.8,7.8); stage(3,7.8,9.4);
+
+    /* projects horizontal scroll */
+    mm.add('(min-width:901px)',()=>{
+      const track=document.getElementById('track');
+      const dist=()=>Math.max(0,track.scrollWidth-window.innerWidth);
+      gsap.to(track,{x:()=>(isRTL()?1:-1)*dist(),ease:'none',scrollTrigger:{trigger:'.projects',start:'top top',end:()=>'+='+dist(),pin:'.projects__pin',scrub:.8,invalidateOnRefresh:true,anticipatePin:1,
+        onUpdate:self=>gsap.set('#prjProg',{scaleX:self.progress})}});
+      gsap.utils.toArray('.pcard__img img').forEach(img=>gsap.fromTo(img,{xPercent:isRTL()?-6:6},{xPercent:isRTL()?6:-6,ease:'none',scrollTrigger:{trigger:'.projects',start:'top top',end:()=>'+='+dist(),scrub:true}}));
+    });
+    mm.add('(max-width:900px)',()=>{
+      gsap.utils.toArray('.pcard').forEach(c=>gsap.fromTo(c,{opacity:0,y:40},{opacity:1,y:0,duration:1,ease:'expo.out',scrollTrigger:{trigger:c,start:'top 88%',once:true}}));
+    });
+
+    /* why-us: sticky image follows active value */
+    const vis=gsap.utils.toArray('.values__img img'), vls=gsap.utils.toArray('.vlist li');
+    vls.forEach((li,i)=>ScrollTrigger.create({trigger:li,start:'top 60%',end:'bottom 60%',onToggle:s=>{if(s.isActive){vls.forEach(x=>x.classList.remove('on')); li.classList.add('on'); vis.forEach((im,j)=>im.classList.toggle('on',j===i));}}}));
+
+    /* record rows */
+    gsap.fromTo('#recordList li',{opacity:0,y:16},{opacity:1,y:0,duration:.8,stagger:.04,ease:'expo.out',scrollTrigger:{trigger:'#recordList',start:'top 85%',once:true}});
+  });
+  ScrollTrigger.refresh();
+}
+setupScroll(false);
+window.addEventListener('load',()=>ScrollTrigger.refresh());
+
+/* ---------- services floating preview (desktop) ---------- */
+if(finePointer){
+  const fl=document.getElementById('svcFloat');
+  fl.innerHTML='<img alt=""><img alt=""><span class="svc-count"></span><i class="svc-bar"></i>';
+  fl.style.setProperty('--svc-t',SVC_SPEED+'ms');
+  const L=[...fl.querySelectorAll('img')], cnt=fl.querySelector('.svc-count'), bar=fl.querySelector('.svc-bar');
+  const pad=n=>String(n).padStart(2,'0');
+  let list=[],k=0,front=0,timer=null,preloaded=false;
+  const runBar=()=>{bar.classList.remove('run'); void bar.offsetWidth; if(list.length>1) bar.classList.add('run');};
+  const setCount=()=>{cnt.textContent=list.length>1?pad(k+1)+' / '+pad(list.length):'';};
+  const next=()=>{k=(k+1)%list.length; const n=L[1-front]; n.src=list[k]; n.classList.add('on'); L[front].classList.remove('on'); front=1-front; setCount(); runBar();};
+  const xTo=gsap.quickTo(fl,'left',{duration:.6,ease:'power3'}), yTo=gsap.quickTo(fl,'top',{duration:.6,ease:'power3'});
+  document.getElementById('svcList').addEventListener('mouseenter',()=>{if(preloaded) return; preloaded=true; Object.values(SVC_IMAGES).flat().forEach(src=>{const i=new Image(); i.src=src;});});
+  document.querySelectorAll('#svcList a').forEach(a=>{
+    a.addEventListener('mouseenter',()=>{
+      list=SVC_IMAGES[a.dataset.img]||[]; if(!list.length) return;
+      clearInterval(timer); k=0; front=0;
+      L[1].classList.remove('on'); L[0].src=list[0]; L[0].classList.add('on');
+      fl.classList.add('on'); setCount(); runBar();
+      if(list.length>1) timer=setInterval(next,SVC_SPEED);
+    });
+    a.addEventListener('mouseleave',()=>{fl.classList.remove('on'); clearInterval(timer); timer=null; bar.classList.remove('run');});
+  });
+  document.getElementById('svcList').addEventListener('mousemove',e=>{xTo(e.clientX+(isRTL()?-190:190)); yTo(e.clientY);});
+
+  /* magnetic buttons */
+  document.querySelectorAll('.magnetic').forEach(b=>{
+    const xs=gsap.quickTo(b,'x',{duration:.5,ease:'power3'}), ys=gsap.quickTo(b,'y',{duration:.5,ease:'power3'});
+    b.addEventListener('mousemove',e=>{const r=b.getBoundingClientRect(); xs((e.clientX-r.left-r.width/2)*.25); ys((e.clientY-r.top-r.height/2)*.35);});
+    b.addEventListener('mouseleave',()=>{xs(0);ys(0);});
+  });
+}
+/* جولة تلقائية للتسجيل/العرض: افتح الصفحة مع #tour */
+if(location.hash==='#tour'){
+  const go=()=>setTimeout(()=>{
+    const max=()=>document.documentElement.scrollHeight-innerHeight, D=75000, t0=performance.now();
+    let stop=false; ['wheel','touchstart','keydown'].forEach(ev=>addEventListener(ev,()=>{stop=true;},{once:true,passive:true}));
+    window.scrollTo(0,0);
+    const step=now=>{ if(stop) return; const k=Math.min(1,(now-t0)/D), y=k*max();
+      if(lenis) lenis.scrollTo(y,{immediate:true}); else window.scrollTo(0,y);
+      if(k<1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  },1800);
+  if(document.readyState==='complete') go(); else addEventListener('load',go,{once:true});
+}
+})();
+
+</script>
+</body>
+</html>
