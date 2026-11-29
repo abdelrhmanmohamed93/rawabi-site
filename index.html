@@ -1259,11 +1259,11 @@ function setupScroll(rebuild){
     gsap.set(notes,{opacity:0,y:16});
     gsap.set(outro,{opacity:0,y:30});
     gsap.set(bars,{'--p':0});
-    const tl=gsap.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:'.build',start:'top top',end:()=>'+='+(window.innerWidth<901?340:420)+'%',pin:'.build__pin',scrub:.8,anticipatePin:1,invalidateOnRefresh:true,
+    const tl=gsap.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:'.build',start:'top top',end:()=>'+='+(window.innerWidth<901?340:900)+'%',pin:'.build__pin',scrub:.8,anticipatePin:1,invalidateOnRefresh:true,
       onUpdate:self=>{
         outro.classList.toggle('live',self.progress>.92);
         if(lightIntro) body.classList.toggle('hero-light',self.progress<.075);
-        if(heroVideo && heroVideo.duration){const v=gsap.utils.clamp(0,1,(self.progress-.08)/.84); heroVideo.currentTime=v*(heroVideo.duration-.05); if(heroFinal) heroFinal.style.opacity=gsap.utils.clamp(0,1,(v-.9)/.1);}
+        if(heroVideo && heroVideo.duration){const v=gsap.utils.clamp(0,1,(self.progress-.08)/.84); heroVideo._t=v*(heroVideo.duration-.05); if(!heroVideo._loop){heroVideo._loop=1; const step=()=>{const d=heroVideo._t-heroVideo.currentTime; if(Math.abs(d)>.02&&!heroVideo.seeking){heroVideo.currentTime+=d*.15;} requestAnimationFrame(step);}; requestAnimationFrame(step);} if(heroFinal) heroFinal.style.opacity=gsap.utils.clamp(0,1,(v-.9)/.1);}
       }}});
     const stage=(i,a,b)=>{ // word + note + progress bar for stage i between a..b
       tl.to(words[i],{opacity:1,yPercent:0,duration:.45,ease:'power2.out'},a+.1)
